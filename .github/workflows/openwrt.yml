@@ -1,0 +1,57 @@
+name: OpenWrt
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: armsr/armv8
+            release: 25.12.7
+            gcc: 14.3.0
+            format: apk
+            sha256: ad105188a7a5152096a49123c679d0a2ffdb921dedb3c0d048b726568abf4d34
+          - target: armsr/armv8
+            release: 24.10.7
+            gcc: 13.3.0
+            format: ipk
+            sha256: 2604c08802c54cbc6f7751312fd350603e4dd3a87a1db72faadbff5103c190c6
+          - target: ath79/generic
+            release: 24.10.7
+            gcc: 13.3.0
+            format: ipk
+            sha256: 17e88fafcfb422d7cfbf3c0fa5a4daae984b7c0af80121a9ecd5bdd96c475383
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare release archive and feed entry
+        run: python3 packaging/openwrt/feed.py "$GITHUB_REPOSITORY" build/feed
+      - name: Verify and extract OpenWrt SDK
+        env:
+          RELEASE: ${{ matrix.release }}
+          GCC: ${{ matrix.gcc }}
+          TARGET: ${{ matrix.target }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          archive="openwrt-sdk-${RELEASE}-${TARGET/\//-}_gcc-${GCC}_musl.Linux-x86_64.tar.zst"
+          curl -fLSs --retry 3 "https://downloads.openwrt.org/releases/$RELEASE/targets/$TARGET/$archive" -o sdk.tar.zst
+          echo "$SHA256  sdk.tar.zst" | sha256sum -c -
+          mkdir sdk
+          tar -xf sdk.tar.zst -C sdk --strip-components=1
+      - name: Build with the stock packages feed
+        working-directory: sdk
+        run: |
+          ./scripts/feeds update base packages
+          ./scripts/feeds install ca-certificates openssl libsodium zstd
+          cp -R ../build/feed/net/subscale package/
+          mkdir -p dl
+          cp ../build/feed/subscale-*.tar.gz dl/
+          echo CONFIG_PACKAGE_subscale=m >> .config
+          make defconfig
+          make -j4 package/subscale/compile V=s WERROR=yes
+          find bin -name 'subscale[-_]*.${{ matrix.format }}' -print | grep .

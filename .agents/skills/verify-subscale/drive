@@ -1,0 +1,131 @@
+#!/bin/sh
+# Launch, drive, check and stop a Subscale lab: control, DERP and one daemon per
+# implementation, held up by `tsharness lab` in its own dev container.
+#
+#   drive start  RUN [IMPLS]          from the checkout; IMPLS defaults to ours,ours,ref
+#   drive up     RUN NODE             log NODE (node0, node1, ...) in to the lab's control
+#   drive cli    RUN NODE ARGS...     run NODE's tailscale CLI against its daemon
+#   drive ns     RUN NODE CMD...      run CMD inside NODE's network namespace
+#   drive rec    RUN LABEL SUB ARGS...  run `drive SUB RUN ARGS...`, save its transcript as LABEL
+#   drive doctor RUN [STATE]          read-only health check; STATE is a BackendState to require
+#   drive stop   RUN                  stop the lab, keep logs and rss.txt, remove its state
+#
+# Evidence lives in ~/.cache/subscale-verify/RUN. OURS_BIN and REF_DIR, as container
+# paths under /work, pick another build of ours or of the reference (see the guide).
+set -eu
+
+[ $# -ge 2 ] || { sed -n '4,14p' "$0" >&2; exit 2; }
+action=$1 run=$2
+shift 2
+ev=$HOME/.cache/subscale-verify/$run
+log=$ev/lab.log
+
+field() { sed -n "s/^$1//p" "$log" | head -n 1; }
+container() { field 'lab: container '; }
+node_line() { field "$1: "; }
+node_value() { node_line "$1" | tr ' ' '\n' | sed -n "s/^$2=//p"; }
+
+case $action in
+start)
+    impls=${1:-ours,ours,ref}
+    checkout=$(git rev-parse --show-toplevel)
+    [ ! -e "$ev" ] || { echo "drive: $ev exists; pick a new RUN name" >&2; exit 1; }
+    mkdir -p "$ev"
+    printf '%s\n' "$checkout" > "$ev/checkout"
+    printf '%s\n' "${OURS_BIN:-/work/build/x86_64-musl/subscaled}" > "$ev/ours-bin"
+    printf '%s\n' "${REF_DIR:-/opt/ref}" > "$ev/ref-dir"
+    cd "$checkout"
+    : > "$log"
+    setsid nohup tools/dev env OURS_BIN="$(cat "$ev/ours-bin")" REF_DIR="$(cat "$ev/ref-dir")" \
+        build/tsharness lab -impls "$impls" -out "/work/.cache/verify/$run" > "$log" 2>&1 < /dev/null &
+    echo $! > "$ev/client.pid"
+    for _ in $(seq 120); do
+        if grep -q '^lab: ready' "$log"; then grep -E '^(lab|node[0-9]+)' "$log"; exit 0; fi
+        kill -0 "$(cat "$ev/client.pid")" 2>/dev/null || break
+        sleep 1
+    done
+    echo "drive: lab did not become ready; log follows" >&2
+    cat "$log" >&2
+    exit 1
+    ;;
+up)
+    line=$(field "$1 up: ")
+    [ -n "$line" ] || { echo "drive: no $1 in $log" >&2; exit 1; }
+    exec $line
+    ;;
+cli)
+    node=$1
+    shift
+    prefix=$(field "$node cli: ")
+    [ -n "$prefix" ] || { echo "drive: no $node in $log" >&2; exit 1; }
+    exec $prefix "$@"
+    ;;
+ns)
+    node=$1
+    shift
+    exec docker exec "$(container)" ip netns exec "$(node_value "$node" netns)" "$@"
+    ;;
+rec)
+    label=$1 sub=$2
+    shift 2
+    mkdir -p "$ev/transcripts"
+    out=$ev/transcripts/$label
+    code=0
+    "$0" "$sub" "$run" "$@" > "$out.stdout" 2> "$out.stderr" || code=$?
+    {
+        echo "\$ drive $sub $run $*"
+        echo '--- stdout'
+        cat "$out.stdout"
+        echo '--- stderr'
+        cat "$out.stderr"
+        echo "--- exit $code"
+    } > "$out.txt"
+    rm "$out.stdout" "$out.stderr"
+    cat "$out.txt"
+    exit "$code"
+    ;;
+doctor)
+    want=${1:-}
+    c=$(container)
+    bad=0
+    [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = true ] || { echo "FAIL container $c is not running"; exit 1; }
+    # shellcheck disable=SC2013 # node names are single words
+    for node in $(sed -n 's/^\(node[0-9]*\): impl=.*/\1/p' "$log"); do
+        pid=$(node_value "$node" pid)
+        case $(node_value "$node" impl) in
+        ours | ref-cli/ours-daemon) bin=$(cat "$ev/ours-bin") ;;
+        *) bin=$(cat "$ev/ref-dir")/tailscaled ;;
+        esac
+        exe=$(docker exec "$c" readlink "/proc/$pid/exe" 2>/dev/null) || exe='(gone)'
+        same=no
+        # shellcheck disable=SC2046 # split into two digests
+        set -- $(docker exec "$c" sha256sum "/proc/$pid/exe" "$bin" 2>/dev/null | cut -d ' ' -f 1)
+        [ $# = 2 ] && [ "$1" = "$2" ] && same=yes
+        state=$("$0" cli "$run" "$node" status --json 2>/dev/null | jq -r .BackendState 2>/dev/null) || state=
+        mem=$(docker exec "$c" grep -E '^(RssAnon|VmHWM)' "/proc/$pid/status" 2>/dev/null | tr -s ' \t' ' ' | paste -sd ';') || mem=
+        verdict=ok
+        [ "$exe" = "$bin" ] && [ "$same" = yes ] || verdict=FAIL
+        [ -n "$state" ] || { state='(no answer)' verdict=FAIL; }
+        [ -z "$want" ] || [ "$state" = "$want" ] || verdict=FAIL
+        [ "$verdict" = ok ] || bad=1
+        echo "$verdict $node pid=$pid exe=$exe expected=$bin same-bytes=$same state=$state $mem"
+    done
+    exit $bad
+    ;;
+stop)
+    c=$(container)
+    checkout=$(cat "$ev/checkout")
+    docker stop -t 30 "$c" > /dev/null
+    while kill -0 "$(cat "$ev/client.pid")" 2>/dev/null; do sleep 1; done
+    out=$checkout/.cache/verify/$run
+    mkdir -p "$ev/lab"
+    cp "$out"/node*.log "$out/rss.txt" "$ev/lab/"
+    (cd "$checkout" && tools/dev rm -r "/work/.cache/verify/$run")
+    tail -n 4 "$log"
+    cat "$ev/lab/rss.txt"
+    ;;
+*)
+    sed -n '4,14p' "$0" >&2
+    exit 2
+    ;;
+esac

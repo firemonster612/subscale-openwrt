@@ -1,0 +1,55 @@
+{
+  "disco": {
+    "run": "sh tools/cbmc/run.sh disco",
+    "files": {
+      "tools/cbmc/disco.c": "51e956412337c5cb2952bfd00869b0d2bee4862d61d6cf730824766a5b258638",
+      "tools/cbmc/cbmc.h": "584406e83a69fac6a543a21056860aef02fd9f793f15d8a9fb608c58c27e694b",
+      "src/proto/disco.c": "93e825a1121f536280a938469e021b10b230359406abf6f000d155b49592afce",
+      "src/base/netaddr.c": "26be8f978e5d53e17a44c4ceb70ce5831e904fa38405cd75976fc37e10a91c70",
+      "src/base/ascii.h": "fbf997dacd85cfdf9a24d4cb0249641bb55a7055895a8cf612de48939e6906eb",
+      "src/base/base64.h": "a807a2e9b1251e9afc7f726bb3ad0821deebf8640b9ecff842d4594e124bb6e6",
+      "src/base/bytes.h": "f59c7560cc143cf677d6cf639688ce13067016e6c4b374851a20a24fed8b24ca",
+      "src/base/fmt.h": "5e9a6800e3e34cf3c179843c2f29f6273ad31fb29d4fb7b50623d65081f1c4c0",
+      "src/base/hex.h": "65b6aa49430ed11abd5027f1c7c470f1ab36080731025b595279152f8183e73c",
+      "src/base/key.h": "82d0d717e03f60a9cbb4e0c5bd8854dd5d05824c65889c7a751b5d7b238893a2",
+      "src/base/netaddr.h": "0d7d71c4176fa39bf4c8a793f737f8600a6325c25b42dfc1fcbc813e48ea460f",
+      "src/base/parse.h": "c805b861a9b0a8535d04e974ff60c9c8d6e5334f184fede8d9651988672201f7",
+      "src/base/random.h": "b402afaf380255c5b085ef0a90132412b98d1919bd6d6a27173508f01fd206c8",
+      "src/crypto/crypto.h": "8dc23135bca5916cf522252dcaac948f64c1e7b8a9fac27e4472f2b4f4452778",
+      "src/proto/disco.h": "6ad53000d5cf01d320858a0e0f61595142ca3dd39a1a6985425213a2816d9555",
+      "tools/cbmc/run.sh": "87cfdfc82bdcdb40504df13495d7dce562ced01d7c7f6e7214132a4175e668f5"
+    }
+  },
+  "pxp": {
+    "run": "sh tools/cbmc/run.sh pxp",
+    "files": {
+      "tools/cbmc/pxp.c": "9bb6518be2a2d42a27bcbfcf6ca33eb2fb396c51a0cb1dbe6a941093043de6a7",
+      "tools/cbmc/cbmc.h": "584406e83a69fac6a543a21056860aef02fd9f793f15d8a9fb608c58c27e694b",
+      "src/portmap/portmap_pxp.c": "52c18fbf46d6d9b656c1b6f12a0a50be332315d5abd02b83dff859ea56f5ecb8",
+      "src/base/netaddr.c": "26be8f978e5d53e17a44c4ceb70ce5831e904fa38405cd75976fc37e10a91c70",
+      "src/base/ascii.h": "fbf997dacd85cfdf9a24d4cb0249641bb55a7055895a8cf612de48939e6906eb",
+      "src/base/bytes.h": "f59c7560cc143cf677d6cf639688ce13067016e6c4b374851a20a24fed8b24ca",
+      "src/base/fmt.h": "5e9a6800e3e34cf3c179843c2f29f6273ad31fb29d4fb7b50623d65081f1c4c0",
+      "src/base/netaddr.h": "0d7d71c4176fa39bf4c8a793f737f8600a6325c25b42dfc1fcbc813e48ea460f",
+      "src/base/parse.h": "c805b861a9b0a8535d04e974ff60c9c8d6e5334f184fede8d9651988672201f7",
+      "src/portmap/portmap_pxp.h": "a5f1b909f14e486ccdf7982baf10eac5022aea979e834ebceba5666bf640996b",
+      "tools/cbmc/run.sh": "87cfdfc82bdcdb40504df13495d7dce562ced01d7c7f6e7214132a4175e668f5"
+    }
+  },
+  "stun": {
+    "run": "sh tools/cbmc/run.sh stun",
+    "files": {
+      "tools/cbmc/stun.c": "8a30e68abd037515eadd05e403e65989d4ef540dfd396c6936600af03acf4184",
+      "tools/cbmc/cbmc.h": "584406e83a69fac6a543a21056860aef02fd9f793f15d8a9fb608c58c27e694b",
+      "src/proto/stun.c": "780fb2036372651f8b9a3997a8a088e5642bb4f5803b11f92b4c581fffac3aa0",
+      "src/base/netaddr.c": "26be8f978e5d53e17a44c4ceb70ce5831e904fa38405cd75976fc37e10a91c70",
+      "src/base/ascii.h": "fbf997dacd85cfdf9a24d4cb0249641bb55a7055895a8cf612de48939e6906eb",
+      "src/base/bytes.h": "f59c7560cc143cf677d6cf639688ce13067016e6c4b374851a20a24fed8b24ca",
+      "src/base/fmt.h": "5e9a6800e3e34cf3c179843c2f29f6273ad31fb29d4fb7b50623d65081f1c4c0",
+      "src/base/netaddr.h": "0d7d71c4176fa39bf4c8a793f737f8600a6325c25b42dfc1fcbc813e48ea460f",
+      "src/base/parse.h": "c805b861a9b0a8535d04e974ff60c9c8d6e5334f184fede8d9651988672201f7",
+      "src/proto/stun.h": "68d2502fa88f9c2372649785c597f70ef02e059024c31369a77511e62234f98a",
+      "tools/cbmc/run.sh": "87cfdfc82bdcdb40504df13495d7dce562ced01d7c7f6e7214132a4175e668f5"
+    }
+  }
+}

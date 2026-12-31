@@ -1,0 +1,19 @@
+# Run make quick with the pinned reference and toolchain image. The full make check outgrows a
+# GitHub-hosted runner's disk and six-hour limit, so it stays the local gate before merging.
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Free disk space
+        run: tools/ci-free-disk.sh
+      - name: Build dev image
+        run: tools/dev true
+      - name: Quick gate
+        run: tools/dev make quick

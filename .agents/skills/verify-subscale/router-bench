@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# Compare builds of ours on a real router: single-stream TCP through the tunnel to a reference
+# node in the dev container on this machine, both ways, with CPU and memory.
+#
+#   ROUTER=root@ADDR HOST_IP=ADDR router-bench LABEL=BINARY [LABEL=BINARY...]
+#
+# HOST_IP is this machine's address on the router's LAN. Each round measures every build once and
+# rotates the order; compare builds within one run, never across runs. ROUNDS (5) and SECONDS_EACH
+# (5) set its length. The router needs iperf3, and its own tailscaled stopped. Everything there
+# lives in /tmp/subscale-bench, which is removed on exit; nothing is installed. Run from the
+# checkout after tools/dev make build/tsharness. Raw rows go to ~/.cache/subscale-verify/router-bench-<time>.tsv.
+set -euo pipefail
+: "${ROUTER:?set ROUTER=root@ADDR}" "${HOST_IP:?set HOST_IP to an address the router can reach}"
+[ $# -ge 1 ] || { sed -n '5,11p' "$0" >&2; exit 2; }
+rounds=${ROUNDS:-5} seconds=${SECONDS_EACH:-5} dir=/tmp/subscale-bench
+evidence=$HOME/.cache/subscale-verify
+mkdir -p "$evidence"
+work=$(mktemp -d "$evidence/bench.XXXXXX") out=$evidence/router-bench-$(date +%m%d-%H%M%S).tsv
+control_pid='' peer_pid='' claimed=''
+router() { ssh -o BatchMode=yes -o ConnectTimeout=5 "$ROUTER" "$@"; }
+
+cleanup() {
+    [ -z "$claimed" ] || router "[ ! -f $dir/pid ] || { kill \$(cat $dir/pid); sleep 2; $dir/subscaled --tun=tsbench0 --cleanup; }
+        rm -rf $dir" >/dev/null 2>&1 || true
+    [ -z "$peer_pid" ] || kill "$peer_pid" 2>/dev/null || true
+    [ -z "$control_pid" ] || kill "$control_pid" 2>/dev/null || true
+    wait 2>/dev/null || true
+    rm -r "$work"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+# wait_for PID FILE SED_EXPRESSION: print the first match in the file PID writes.
+wait_for() {
+    for _ in $(seq 120); do
+        found=$(sed -n "$3" "$2" | head -n 1)
+        [ -z "$found" ] || { echo "$found"; return; }
+        kill -0 "$1" 2>/dev/null || break
+        sleep 0.5
+    done
+    cat "$2" >&2
+    return 1
+}
+
+build/tsharness lan -ip "$HOST_IP" >"$work/control" 2>&1 &
+control_pid=$!
+url=$(wait_for "$control_pid" "$work/control" 's/^lan: control //p')
+# shellcheck disable=SC2016 # expanded in the container
+tools/dev sh -c '
+    /opt/ref/tailscaled --tun=ts0 --socket=/run/ts.sock --state=mem: >/dev/null 2>&1 &
+    while [ ! -S /run/ts.sock ]; do sleep 0.1; done
+    /opt/ref/tailscale --socket=/run/ts.sock up --login-server="$1" --hostname=peer \
+        --accept-dns=false --netfilter-mode=off
+    echo "peer $(/opt/ref/tailscale --socket=/run/ts.sock ip -4)"
+    exec iperf3 -s >/dev/null' sh "$url" >"$work/peer" 2>&1 &
+peer_pid=$!
+peer=$(wait_for "$peer_pid" "$work/peer" 's/^peer //p')
+
+# Any tailscaled that starts clears the shared firewall chains, so one in use would lose its rules.
+router "! pidof tailscaled" || { echo "Stop the router's own tailscaled first: starting another clears its firewall rules." >&2; exit 1; }
+# Another run may own the directory: only the run that made it cleans it up.
+router "mkdir $dir" || { echo "$dir exists on the router: another run is using it, or one died there; remove it then." >&2; exit 1; }
+claimed=yes
+labels=()
+for build in "$@"; do
+    labels+=("${build%%=*}")
+    scp -O -q "${build#*=}" "$ROUTER:$dir/bin-${build%%=*}"
+done
+
+# One build's turn: start it, reach the peer directly, transfer each way. A row is label,
+# direction, MiB/s, then CPU ticks of the daemon and of the machine, and RssAnon in kB.
+turn() {
+    router "cd $dir && ln -sf bin-$1 subscaled && ln -sf bin-$1 tailscale || exit 1
+        TS_NO_LOGS_NO_SUPPORT=true ./subscaled --tun=tsbench0 --socket=$dir/sock --state=$dir/state \
+            --port=41699 >log 2>&1 &
+        pid=\$!; echo \$pid >pid
+        while [ ! -S sock ]; do
+            kill -0 \$pid 2>/dev/null || { cat log >&2; rm pid; exit 1; }
+            sleep 1
+        done
+        ts=\"./tailscale --socket=$dir/sock\"
+        \$ts up --login-server=$url --hostname=router --accept-dns=false --netfilter-mode=off \
+            --timeout=20s >/dev/null 2>&1
+        \$ts ping -c 10 $peer 2>&1 | grep -q 'via $HOST_IP:' || { echo 'no direct path' >&2; exit 1; }
+        ticks() { awk '{print \$14 + \$15}' /proc/\$pid/stat
+            awk '/^cpu /{print \$2 + \$3 + \$4 + \$7 + \$8 + \$9}' /proc/stat; }
+        for way in tx rx; do
+            [ \$way = tx ] && flag= || flag=-R
+            set -- \$(ticks)
+            rate=\$(iperf3 -c $peer -t $seconds \$flag -f M | awk '/receiver/{print \$7}')
+            set -- \"\$@\" \$(ticks)
+            echo \"$1 \$way \$rate \$((\$3 - \$1)) \$((\$4 - \$2)) \$(awk '/RssAnon/{print \$2}' /proc/\$pid/status)\"
+        done
+        kill \$pid; while kill -0 \$pid 2>/dev/null; do sleep 1; done; rm pid"
+}
+for ((round = 0; round < rounds; round++)); do
+    for ((i = 0; i < ${#labels[@]}; i++)); do
+        turn "${labels[(round + i) % ${#labels[@]}]}" | tee -a "$out"
+    done
+done
+
+python3 -I - "$out" "$seconds" <<'PY'
+import statistics
+import sys
+
+rows = {}
+for line in open(sys.argv[1]):
+    label, way, *numbers = line.split()
+    rows.setdefault((way, label), []).append([float(n) for n in numbers])
+print(f"\n{'':4}{'build':14}{'MiB/s':>7}{'range':>12}{'daemon s/GiB':>14}{'machine s/GiB':>15}{'RssAnon kB':>12}")
+for (way, label), runs in sorted(rows.items(), key=lambda item: item[0][0], reverse=True):
+    rate, daemon, machine, anon = (statistics.median(column) for column in zip(*runs))
+    gib = rate * int(sys.argv[2]) / 1024
+    span = f"{min(r[0] for r in runs):.0f}-{max(r[0] for r in runs):.0f}"
+    print(f"{way:4}{label:14}{rate:7.0f}{span:>12}{daemon / 100 / gib:14.1f}{machine / 100 / gib:15.1f}{anon:12.0f}")
+PY
+echo "rows: $out"

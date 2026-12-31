@@ -1,0 +1,11 @@
+SSH host-key fixtures for test/ssh/unit_ssh_hostkey.c: one RSA-2048, one P-256 ECDSA and one
+Ed25519 key, each as PKCS#8 PEM (*.pem), OpenSSH private key (*.openssh) and authorized-keys
+line (*.pub).
+
+generate.go wrote all nine files with golang.org/x/crypto/ssh. It writes to
+../test/testdata/ssh/, so it runs from harness/, whose module pins x/crypto (v0.58.0 today):
+
+    tools/dev sh -c 'cd harness && go run ../test/testdata/ssh/generate.go'
+
+Each run makes new random keys, so the committed files are the record. Regenerate only when a
+test needs a key these do not cover, and commit all nine together.

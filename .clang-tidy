@@ -1,0 +1,37 @@
+# C11 only. Do not require braces: existing guard clauses intentionally omit them.
+Checks: >-
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  -bugprone-unsafe-functions,
+  cert-*-c,
+  -cert-dcl37-c,
+  -cert-int09-c,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  -bugprone-multi-level-implicit-pointer-conversion,
+  misc-include-cleaner,
+  readability-avoid-nested-conditional-operator,
+  readability-function-size,
+  readability-redundant-control-flow,
+  readability-misleading-indentation,
+  readability-inconsistent-declaration-parameter-name
+# Byte-oriented codec callbacks necessarily have adjacent same-type parameters.
+# System and ported protocol headers use reserved identifiers.
+# unsafe-functions suggests Annex K APIs absent from both musl and glibc;
+# tools/checks/structure.py enforces the project's bounded alternatives instead.
+# cert-dcl37-c duplicates reserved-identifier, including required feature macros.
+# Protocol enums mix explicit wire values and increments; cert-int09-c demands
+# redundant numbering without checking that those values match the protocol.
+# DeprecatedOrUnsafeBufferHandling flags every memcpy/memset and requires Annex K,
+# which neither supported libc provides; keep the analyzers for actual bounds errors.
+# C11 permits object pointers, including pointer-to-pointer objects, as void *;
+# opaque callback/context arguments need no cast to repeat that conversion.
+WarningsAsErrors: '*'
+# Anchor to our source root in tools/dev; third_party/ headers stay unmodified.
+HeaderFilterRegex: '^(/work/)?src/.*'
+CheckOptions:
+  readability-function-size.LineThreshold: 100
+  readability-function-size.NestingThreshold: 5
+  readability-function-size.ParameterThreshold: 6

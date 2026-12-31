@@ -1,0 +1,10 @@
+{
+  "localapi-server-files": [
+    5,
+    "Server files that see LocalAPI request internals."
+  ],
+  "test-integration-dependencies": [
+    28,
+    "Extra dependencies of named test programs."
+  ]
+}

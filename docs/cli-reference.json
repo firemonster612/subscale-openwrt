@@ -1,0 +1,3663 @@
+{
+  "commands": [
+    {
+      "Path": "tailscale",
+      "Short": "The easiest, most secure way to use WireGuard.",
+      "Long": "For help on subcommands, add --help after: \"tailscale status --help\".\n\nThis CLI is still under active development. Commands and flags will\nchange in the future.",
+      "Usage": "tailscale [flags] <subcommand> [command flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json-docs",
+          "Usage": "HIDDEN: print JSON-encoded docs for all subcommands and flags",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "HIDDEN: print JSON-encoded docs for all subcommands and flags",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "socket",
+          "Usage": "path to tailscaled socket",
+          "Default": "/var/run/tailscale/tailscaled.sock",
+          "Placeholder": "value",
+          "Help": "path to tailscaled socket",
+          "Type": "flag.funcValue",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale up",
+      "Short": "Connect to Tailscale, logging in if needed",
+      "Long": "\"tailscale up\" connects this machine to your Tailscale network,\ntriggering authentication if necessary.\n\nWith no flags, \"tailscale up\" brings the network online without\nchanging any settings. (That is, it's the opposite of \"tailscale\ndown\").\n\nIf flags are specified, the flags must be the complete set of desired\nsettings. An error is returned if any setting would be changed as a\nresult of an unspecified flag's default value, unless the --reset flag\nis also used. (The flags --auth-key, --force-reauth, and --qr are not\nconsidered settings that need to be re-specified when modifying\nsettings.)",
+      "Usage": "tailscale up [flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "accept-dns",
+          "Usage": "accept DNS configuration from the admin panel",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "accept DNS configuration from the admin panel",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "accept-risk",
+          "Usage": "accept risk and skip confirmation for risk types: lose-ssh,mac-app-connector,all",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "accept risk and skip confirmation for risk types: lose-ssh,mac-app-connector,all",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "accept-routes",
+          "Usage": "accept routes advertised by other Tailscale nodes",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "accept routes advertised by other Tailscale nodes",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-connector",
+          "Usage": "advertise this node as an app connector",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "advertise this node as an app connector",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-exit-node",
+          "Usage": "offer to be an exit node for internet traffic for the tailnet",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "offer to be an exit node for internet traffic for the tailnet",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-routes",
+          "Usage": "routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "advertise-tags",
+          "Usage": "comma-separated ACL tags to request (e.g. \"tag:eng,tag:montreal,tag:ssh\"); the \"tag:\" prefix is optional and added automatically when omitted (e.g. \"eng,montreal,ssh\")",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "comma-separated ACL tags to request (e.g. \"tag:eng,tag:montreal,tag:ssh\"); the \"tag:\" prefix is optional and added automatically when omitted (e.g. \"eng,montreal,ssh\")",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "audience",
+          "Usage": "Audience used when requesting an ID token from an identity provider for auth keys via workload identity federation",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Audience used when requesting an ID token from an identity provider for auth keys via workload identity federation",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "auth-key",
+          "Usage": "node authorization key; if it begins with \"file:\", then it's a path to a file containing the authkey",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "node authorization key; if it begins with \"file:\", then it's a path to a file containing the authkey",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "client-id",
+          "Usage": "Client ID used to generate authkeys via workload identity federation",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Client ID used to generate authkeys via workload identity federation",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "client-secret",
+          "Usage": "Client Secret used to generate authkeys via OAuth; if it begins with \"file:\", then it's a path to a file containing the secret",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Client Secret used to generate authkeys via OAuth; if it begins with \"file:\", then it's a path to a file containing the secret",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "exit-node",
+          "Usage": "Tailscale exit node (IP, base name, or auto:any) for internet traffic, or empty string to not use an exit node",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Tailscale exit node (IP, base name, or auto:any) for internet traffic, or empty string to not use an exit node",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "exit-node-allow-lan-access",
+          "Usage": "allow direct access to the local network when routing traffic via an exit node",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "allow direct access to the local network when routing traffic via an exit node",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "force-reauth",
+          "Usage": "force reauthentication (WARNING: this may bring down the Tailscale connection and thus should not be done remotely over SSH or RDP)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "force reauthentication (WARNING: this may bring down the Tailscale connection and thus should not be done remotely over SSH or RDP)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "host-routes",
+          "Usage": "HIDDEN: install host routes to other Tailscale nodes (must be true as of Tailscale 1.67+)",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "HIDDEN: install host routes to other Tailscale nodes (must be true as of Tailscale 1.67+)",
+          "Type": "cli.notFalseVar",
+          "Bool": true
+        },
+        {
+          "Name": "hostname",
+          "Usage": "hostname to use instead of the one provided by the OS",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "hostname to use instead of the one provided by the OS",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "id-token",
+          "Usage": "ID token from the identity provider to exchange with the control server for workload identity federation; if it begins with \"file:\", then it's a path to a file containing the token",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "ID token from the identity provider to exchange with the control server for workload identity federation; if it begins with \"file:\", then it's a path to a file containing the token",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "json",
+          "Usage": "output in JSON format (WARNING: format subject to change)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format (WARNING: format subject to change)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "login-server",
+          "Usage": "base URL of control server",
+          "Default": "https://controlplane.tailscale.com",
+          "Placeholder": "value",
+          "Help": "base URL of control server",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "netfilter-mode",
+          "Usage": "netfilter mode (one of on, nodivert, off)",
+          "Default": "on",
+          "Placeholder": "value",
+          "Help": "netfilter mode (one of on, nodivert, off)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "operator",
+          "Usage": "Unix username to allow to operate on tailscaled without sudo",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Unix username to allow to operate on tailscaled without sudo",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "qr",
+          "Usage": "show QR code for login URLs",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "show QR code for login URLs",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "qr-format",
+          "Usage": "QR code formatting (auto, ascii, large, small)",
+          "Default": "auto",
+          "Placeholder": "value",
+          "Help": "QR code formatting (auto, ascii, large, small)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "report-posture",
+          "Usage": "allow management plane to gather device posture information",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "allow management plane to gather device posture information",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "reset",
+          "Usage": "reset unspecified settings to their default values",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "reset unspecified settings to their default values",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "shields-up",
+          "Usage": "don't allow incoming connections",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "don't allow incoming connections",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "snat-subnet-routes",
+          "Usage": "source NAT traffic to local routes advertised with --advertise-routes",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "source NAT traffic to local routes advertised with --advertise-routes",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "ssh",
+          "Usage": "run an SSH server, permitting access per tailnet admin's declared policy",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run an SSH server, permitting access per tailnet admin's declared policy",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "stateful-filtering",
+          "Usage": "apply stateful filtering to forwarded packets (subnet routers, exit nodes, and so on)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "apply stateful filtering to forwarded packets (subnet routers, exit nodes, and so on)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "timeout",
+          "Usage": "maximum amount of time to wait for tailscaled to enter a Running state; default (0s) blocks forever",
+          "Default": "0s",
+          "Placeholder": "value",
+          "Help": "maximum amount of time to wait for tailscaled to enter a Running state; default (0s) blocks forever",
+          "Type": "time.Duration",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale down",
+      "Short": "Disconnect from Tailscale",
+      "Long": "",
+      "Usage": "tailscale down",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "accept-risk",
+          "Usage": "accept risk and skip confirmation for risk types: lose-ssh,mac-app-connector,all",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "accept risk and skip confirmation for risk types: lose-ssh,mac-app-connector,all",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "reason",
+          "Usage": "reason for the disconnect, if required by a policy",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "reason for the disconnect, if required by a policy",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale set",
+      "Short": "Change specified preferences",
+      "Long": "\"tailscale set\" allows changing specific preferences.\n\nUnlike \"tailscale up\", this command does not require the complete set of desired settings.\n\nOnly settings explicitly mentioned will be set. There are no default values.",
+      "Usage": "tailscale set [flags]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "accept-dns",
+          "Usage": "accept DNS configuration from the admin panel",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "accept DNS configuration from the admin panel",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "accept-risk",
+          "Usage": "accept risk and skip confirmation for risk types: lose-ssh,mac-app-connector,all",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "accept risk and skip confirmation for risk types: lose-ssh,mac-app-connector,all",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "accept-routes",
+          "Usage": "accept routes advertised by other Tailscale nodes",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "accept routes advertised by other Tailscale nodes",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-connector",
+          "Usage": "offer to be an app connector for domain specific internet traffic for the tailnet",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "offer to be an app connector for domain specific internet traffic for the tailnet",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-exit-node",
+          "Usage": "offer to be an exit node for internet traffic for the tailnet",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "offer to be an exit node for internet traffic for the tailnet",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-routes",
+          "Usage": "routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "auto-update",
+          "Usage": "automatically update to the latest available version",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "automatically update to the latest available version",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "exit-node",
+          "Usage": "Tailscale exit node (IP, base name, or auto:any) for internet traffic, or empty string to not use an exit node",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Tailscale exit node (IP, base name, or auto:any) for internet traffic, or empty string to not use an exit node",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "exit-node-allow-lan-access",
+          "Usage": "allow direct access to the local network when routing traffic via an exit node",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "allow direct access to the local network when routing traffic via an exit node",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "hostname",
+          "Usage": "hostname to use instead of the one provided by the OS",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "hostname to use instead of the one provided by the OS",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "netfilter-mode",
+          "Usage": "netfilter mode (one of on, nodivert, off)",
+          "Default": "on",
+          "Placeholder": "value",
+          "Help": "netfilter mode (one of on, nodivert, off)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "nickname",
+          "Usage": "nickname for the current account",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "nickname for the current account",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "operator",
+          "Usage": "Unix username to allow to operate on tailscaled without sudo",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Unix username to allow to operate on tailscaled without sudo",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "relay-server-port",
+          "Usage": "UDP port number (0 will pick a random unused port) for the relay server to bind to, on all interfaces, or empty string to disable relay server functionality",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "UDP port number (0 will pick a random unused port) for the relay server to bind to, on all interfaces, or empty string to disable relay server functionality",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "relay-server-static-endpoints",
+          "Usage": "static IP:port endpoints to advertise as candidates for relay connections (comma-separated, e.g. \"[2001:db8::1]:40000,192.0.2.1:40000\") or empty string to not advertise any static endpoints",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "static IP:port endpoints to advertise as candidates for relay connections (comma-separated, e.g. \"[2001:db8::1]:40000,192.0.2.1:40000\") or empty string to not advertise any static endpoints",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "remote-config",
+          "Usage": "HIDDEN: delegate FULL remote control of this node's prefs and LocalAPI to the tailnet admin, bypassing Tailscale's per-feature double opt-in; only use when the tailnet admin owns or is fully trusted with this machine",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "HIDDEN: delegate FULL remote control of this node's prefs and LocalAPI to the tailnet admin, bypassing Tailscale's per-feature double opt-in; only use when the tailnet admin owns or is fully trusted with this machine",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "report-posture",
+          "Usage": "allow management plane to gather device posture information",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "allow management plane to gather device posture information",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "shields-up",
+          "Usage": "don't allow incoming connections",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "don't allow incoming connections",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "snat-subnet-routes",
+          "Usage": "source NAT traffic to local routes advertised with --advertise-routes",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "source NAT traffic to local routes advertised with --advertise-routes",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "ssh",
+          "Usage": "run an SSH server, permitting access per tailnet admin's declared policy",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run an SSH server, permitting access per tailnet admin's declared policy",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "stateful-filtering",
+          "Usage": "apply stateful filtering to forwarded packets (subnet routers, exit nodes, and so on)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "apply stateful filtering to forwarded packets (subnet routers, exit nodes, and so on)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "sync",
+          "Usage": "HIDDEN: actively sync configuration from the control plane (set to false only for network failure testing)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "HIDDEN: actively sync configuration from the control plane (set to false only for network failure testing)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "update-check",
+          "Usage": "notify about available Tailscale updates",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "notify about available Tailscale updates",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "webclient",
+          "Usage": "expose the web interface for managing this node over Tailscale at port 5252",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "expose the web interface for managing this node over Tailscale at port 5252",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale get",
+      "Short": "Show current preference values",
+      "Long": "\"tailscale get\" shows the current value of one or all preferences.\n\nWith no argument or \"all\", all preferences are shown.\nWith a specific setting name, only that value is shown.\n\nThe setting names are the same flag names accepted by \"tailscale set\".",
+      "Usage": "tailscale get [flags] [setting-name | all]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output as JSON",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output as JSON",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "set-flags",
+          "Usage": "output as \"tailscale set\" flag arguments",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output as \"tailscale set\" flag arguments",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale login",
+      "Short": "Log in to a Tailscale account",
+      "Long": "\"tailscale login\" logs this machine in to your Tailscale network.\nThis command is currently in alpha and may change in the future.",
+      "Usage": "tailscale login [flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "accept-dns",
+          "Usage": "accept DNS configuration from the admin panel",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "accept DNS configuration from the admin panel",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "accept-routes",
+          "Usage": "accept routes advertised by other Tailscale nodes",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "accept routes advertised by other Tailscale nodes",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-connector",
+          "Usage": "advertise this node as an app connector",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "advertise this node as an app connector",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-exit-node",
+          "Usage": "offer to be an exit node for internet traffic for the tailnet",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "offer to be an exit node for internet traffic for the tailnet",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "advertise-routes",
+          "Usage": "routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "routes to advertise to other nodes (comma-separated, e.g. \"10.0.0.0/8,192.168.0.0/24\") or empty string to not advertise routes",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "advertise-tags",
+          "Usage": "comma-separated ACL tags to request (e.g. \"tag:eng,tag:montreal,tag:ssh\"); the \"tag:\" prefix is optional and added automatically when omitted (e.g. \"eng,montreal,ssh\")",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "comma-separated ACL tags to request (e.g. \"tag:eng,tag:montreal,tag:ssh\"); the \"tag:\" prefix is optional and added automatically when omitted (e.g. \"eng,montreal,ssh\")",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "audience",
+          "Usage": "Audience used when requesting an ID token from an identity provider for auth keys via workload identity federation",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Audience used when requesting an ID token from an identity provider for auth keys via workload identity federation",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "auth-key",
+          "Usage": "node authorization key; if it begins with \"file:\", then it's a path to a file containing the authkey",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "node authorization key; if it begins with \"file:\", then it's a path to a file containing the authkey",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "client-id",
+          "Usage": "Client ID used to generate authkeys via workload identity federation",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Client ID used to generate authkeys via workload identity federation",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "client-secret",
+          "Usage": "Client Secret used to generate authkeys via OAuth; if it begins with \"file:\", then it's a path to a file containing the secret",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Client Secret used to generate authkeys via OAuth; if it begins with \"file:\", then it's a path to a file containing the secret",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "exit-node",
+          "Usage": "Tailscale exit node (IP, base name, or auto:any) for internet traffic, or empty string to not use an exit node",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Tailscale exit node (IP, base name, or auto:any) for internet traffic, or empty string to not use an exit node",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "exit-node-allow-lan-access",
+          "Usage": "allow direct access to the local network when routing traffic via an exit node",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "allow direct access to the local network when routing traffic via an exit node",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "host-routes",
+          "Usage": "HIDDEN: install host routes to other Tailscale nodes (must be true as of Tailscale 1.67+)",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "HIDDEN: install host routes to other Tailscale nodes (must be true as of Tailscale 1.67+)",
+          "Type": "cli.notFalseVar",
+          "Bool": true
+        },
+        {
+          "Name": "hostname",
+          "Usage": "hostname to use instead of the one provided by the OS",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "hostname to use instead of the one provided by the OS",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "id-token",
+          "Usage": "ID token from the identity provider to exchange with the control server for workload identity federation; if it begins with \"file:\", then it's a path to a file containing the token",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "ID token from the identity provider to exchange with the control server for workload identity federation; if it begins with \"file:\", then it's a path to a file containing the token",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "login-server",
+          "Usage": "base URL of control server",
+          "Default": "https://controlplane.tailscale.com",
+          "Placeholder": "value",
+          "Help": "base URL of control server",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "netfilter-mode",
+          "Usage": "netfilter mode (one of on, nodivert, off)",
+          "Default": "on",
+          "Placeholder": "value",
+          "Help": "netfilter mode (one of on, nodivert, off)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "nickname",
+          "Usage": "short name for the account",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "short name for the account",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "operator",
+          "Usage": "Unix username to allow to operate on tailscaled without sudo",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Unix username to allow to operate on tailscaled without sudo",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "qr",
+          "Usage": "show QR code for login URLs",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "show QR code for login URLs",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "qr-format",
+          "Usage": "QR code formatting (auto, ascii, large, small)",
+          "Default": "auto",
+          "Placeholder": "value",
+          "Help": "QR code formatting (auto, ascii, large, small)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "report-posture",
+          "Usage": "allow management plane to gather device posture information",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "allow management plane to gather device posture information",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "shields-up",
+          "Usage": "don't allow incoming connections",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "don't allow incoming connections",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "snat-subnet-routes",
+          "Usage": "source NAT traffic to local routes advertised with --advertise-routes",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "source NAT traffic to local routes advertised with --advertise-routes",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "ssh",
+          "Usage": "run an SSH server, permitting access per tailnet admin's declared policy",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run an SSH server, permitting access per tailnet admin's declared policy",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "stateful-filtering",
+          "Usage": "apply stateful filtering to forwarded packets (subnet routers, exit nodes, and so on)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "apply stateful filtering to forwarded packets (subnet routers, exit nodes, and so on)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "timeout",
+          "Usage": "maximum amount of time to wait for tailscaled to enter a Running state; default (0s) blocks forever",
+          "Default": "0s",
+          "Placeholder": "value",
+          "Help": "maximum amount of time to wait for tailscaled to enter a Running state; default (0s) blocks forever",
+          "Type": "time.Duration",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale logout",
+      "Short": "Disconnect from Tailscale and expire current node key",
+      "Long": "\"tailscale logout\" brings the network down and invalidates\nthe current node key, forcing a future use of it to cause\na reauthentication.",
+      "Usage": "tailscale logout",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "reason",
+          "Usage": "reason for the logout, if required by a policy",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "reason for the logout, if required by a policy",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale switch",
+      "Short": "Switch to a different Tailscale account",
+      "Long": "\"tailscale switch\" switches between logged in accounts. You can\nuse the ID that's returned from 'tailnet switch -list'\nto pick which profile you want to switch to. Alternatively, you\ncan use the Tailnet, account names, or display names to switch as well.\n\nThis command is currently in alpha and may change in the future.",
+      "Usage": "tailscale switch <id>\ntailscale switch --list [--json]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "list available accounts in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "list available accounts in JSON format",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "list",
+          "Usage": "list available accounts",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "list available accounts",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale switch remove",
+      "Short": "Remove a Tailscale account",
+      "Long": "\"tailscale switch remove\" removes a Tailscale account from the\nlocal machine. This does not delete the account itself, but\nit will no longer be available for switching to. You can\nadd it back by logging in again.\n\nThis command is currently in alpha and may change in the future.",
+      "Usage": "tailscale switch remove <id>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale configure",
+      "Short": "Configure the host to enable more Tailscale features",
+      "Long": "The 'configure' set of commands are intended to provide a way to enable different\nservices on the host to use Tailscale in more ways.",
+      "Usage": "tailscale configure <subcommand>",
+      "Exec": false,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale configure kubeconfig",
+      "Short": "[ALPHA] Connect to a Kubernetes cluster using a Tailscale Auth Proxy",
+      "Long": "Run this command to configure kubectl to connect to a Kubernetes cluster over Tailscale.\n\nThe hostname argument should be set to the Tailscale hostname of the peer running as an auth proxy in the cluster.\n\nSee: https://tailscale.com/s/k8s-auth-proxy",
+      "Usage": "tailscale configure kubeconfig <hostname-or-fqdn>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "http",
+          "Usage": "use HTTP instead of HTTPS to connect to the auth proxy. Ignored if you include a scheme in the hostname argument.",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "use HTTP instead of HTTPS to connect to the auth proxy. Ignored if you include a scheme in the hostname argument.",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale configure flash-appliance",
+      "Short": "Download a signed Tailscale appliance image and write it to a local disk [experimental]",
+      "Long": "HIDDEN: This experimental command downloads a signed Tailscale appliance image (Gokrazy archive\nformat, \"GAF\") from pkgs.tailscale.com, verifies its signature, and writes\nit to a local block device (SD card, USB drive, virtual disk).\n\nOn macOS, the target disk is auto-discovered from 'diskutil list physical',\nexcluding whichever disks back the running root. On Linux, you must pass\n--disk=/dev/sdX explicitly.\n\nThis command requires mkfs.ext4 in $PATH to format the writable /perm\npartition. On macOS, 'brew install e2fsprogs' provides it.",
+      "Usage": "tailscale configure flash-appliance [flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "add-ssh-authorized-keys",
+          "Usage": "path to an authorized_keys file to include on the appliance for breakglass SSH access",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "path to an authorized_keys file to include on the appliance for breakglass SSH access",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "disk",
+          "Usage": "target block device (e.g. /dev/sdb or /dev/disk4)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "target block device (e.g. /dev/sdb or /dev/disk4)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "gaf",
+          "Usage": "use a local GAF file instead of downloading (skips signature verification)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "use a local GAF file instead of downloading (skips signature verification)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "track",
+          "Usage": "which track to download from; defaults to \"stable\"",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "which track to download from; defaults to \"stable\"",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "variant",
+          "Usage": "appliance variant: \"pi-arm64\", \"vm-amd64\", or \"vm-arm64\". Empty prompts interactively.",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "appliance variant: \"pi-arm64\", \"vm-amd64\", or \"vm-arm64\". Empty prompts interactively.",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "yes",
+          "Usage": "skip the destructive-write confirmation prompt",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "skip the destructive-write confirmation prompt",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale configure pve-appliance",
+      "Short": "Create a Proxmox VE VM running the Tailscale appliance image [experimental]",
+      "Long": "HIDDEN: This experimental command downloads a signed Tailscale appliance GAF from\npkgs.tailscale.com, builds a raw disk image in /var/tmp, then invokes\n'qm create' / 'qm disk import' / 'qm set' on the local Proxmox VE host to\ncreate a new VM backed by that image. It must be run on the PVE host\nitself (where the 'qm' CLI is available).\n\nThe imported disk is attached as scsi0 on a virtio-scsi-single controller\nwith iothread, the network attaches to the given bridge (default vmbr0),\nand the guest agent is enabled \u2014 pair with the appliance's built-in\nqemu-guest-kragent so PVE can see the guest's IPs.\n\nThe VM is created with a virtio-serial console (--serial0 socket). Once\nthe VM is running, 'qm terminal <vmid>' on the PVE host \u2014 then press\nEnter \u2014 drops you into a busybox shell inside the appliance without\nneeding an SSH key.\n\nDefaults are chosen so a bare invocation like:\n\n    tailscale configure pve-appliance --storage=local-lvm\n\nis enough to produce a bootable Tailscale appliance VM.",
+      "Usage": "tailscale configure pve-appliance --storage=<name> [flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "add-ssh-authorized-keys",
+          "Usage": "path to an authorized_keys file to include on the appliance for breakglass SSH access",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "path to an authorized_keys file to include on the appliance for breakglass SSH access",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "bridge",
+          "Usage": "network bridge to attach virtio net0 to",
+          "Default": "vmbr0",
+          "Placeholder": "value",
+          "Help": "network bridge to attach virtio net0 to",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "cores",
+          "Usage": "vCPU cores",
+          "Default": "2",
+          "Placeholder": "value",
+          "Help": "vCPU cores",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "disk-size",
+          "Usage": "raw image size (accepts K/M/G suffixes, e.g. 4G, 8192M)",
+          "Default": "4G",
+          "Placeholder": "value",
+          "Help": "raw image size (accepts K/M/G suffixes, e.g. 4G, 8192M)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "gaf",
+          "Usage": "use a local GAF file instead of downloading (skips signature verification)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "use a local GAF file instead of downloading (skips signature verification)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "memory",
+          "Usage": "memory in MiB",
+          "Default": "1024",
+          "Placeholder": "value",
+          "Help": "memory in MiB",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "name",
+          "Usage": "VM name; defaults to \"tsapp-<vmid>\"",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "VM name; defaults to \"tsapp-<vmid>\"",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "start",
+          "Usage": "start the VM after import",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "start the VM after import",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "storage",
+          "Usage": "PVE storage to import the disk into (e.g. local-lvm, ssd2); required",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "PVE storage to import the disk into (e.g. local-lvm, ssd2); required",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "track",
+          "Usage": "which track to download from; defaults to \"stable\"",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "which track to download from; defaults to \"stable\"",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "variant",
+          "Usage": "appliance variant: \"vm-amd64\" or \"vm-arm64\"",
+          "Default": "vm-amd64",
+          "Placeholder": "value",
+          "Help": "appliance variant: \"vm-amd64\" or \"vm-arm64\"",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "vmid",
+          "Usage": "target VM ID; 0 asks Proxmox for the next available ID",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "target VM ID; 0 asks Proxmox for the next available ID",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "yes",
+          "Usage": "skip the confirmation prompt",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "skip the confirmation prompt",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale configure systray",
+      "Short": "[ALPHA] Manage the systray client for Linux",
+      "Long": "[ALPHA] The systray set of commands provides a way to configure the systray application on Linux.",
+      "Usage": "tailscale configure systray [options]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "enable-startup",
+          "Usage": "install startup script for init system. Currently supported systems are [systemd, freedesktop].",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "install startup script for init system. Currently supported systems are [systemd, freedesktop].",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale syspolicy",
+      "Short": "Diagnose the MDM and system policy configuration",
+      "Long": "The 'tailscale syspolicy' command provides tools for diagnosing the MDM and system policy configuration.",
+      "Usage": "tailscale syspolicy <subcommand>",
+      "Exec": false,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale syspolicy list",
+      "Short": "Print effective policy settings",
+      "Long": "The 'tailscale syspolicy list' subcommand displays the effective policy settings and their sources (e.g., MDM or environment variables).",
+      "Usage": "tailscale syspolicy list",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "syspolicy list"
+    },
+    {
+      "Path": "tailscale syspolicy reload",
+      "Short": "Force a reload of policy settings, even if no changes are detected, and prints the result",
+      "Long": "The 'tailscale syspolicy reload' subcommand forces a reload of policy settings, even if no changes are detected, and prints the result.",
+      "Usage": "tailscale syspolicy reload",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "syspolicy reload"
+    },
+    {
+      "Path": "tailscale netcheck",
+      "Short": "Print an analysis of local network conditions",
+      "Long": "",
+      "Usage": "tailscale netcheck",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "bind-address",
+          "Usage": "send and receive connectivity probes using this locally bound IP address; default: OS-assigned",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "send and receive connectivity probes using this locally bound IP address; default: OS-assigned",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "bind-port",
+          "Usage": "send and receive connectivity probes using this UDP port; default: OS-assigned",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "send and receive connectivity probes using this UDP port; default: OS-assigned",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "every",
+          "Usage": "if non-zero, do an incremental report with the given frequency",
+          "Default": "0s",
+          "Placeholder": "value",
+          "Help": "if non-zero, do an incremental report with the given frequency",
+          "Type": "time.Duration",
+          "Bool": false
+        },
+        {
+          "Name": "format",
+          "Usage": "output format; empty (for human-readable), \"json\" or \"json-line\"",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "output format; empty (for human-readable), \"json\" or \"json-line\"",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "verbose",
+          "Usage": "verbose logs",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "verbose logs",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale routecheck",
+      "Short": "Print a reachability report for routes with multiple paths",
+      "Long": "HIDDEN: \"tailscale routecheck\" is an experimental feature; it is not a stable interface",
+      "Usage": "tailscale routecheck",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "format",
+          "Usage": "output format: empty (for human-readable), \"json\" or \"json-line\"",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "output format: empty (for human-readable), \"json\" or \"json-line\"",
+          "Type": "*jsonoutput.Format",
+          "Bool": false
+        },
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "*jsonoutput.formatBool",
+          "Bool": true
+        },
+        {
+          "Name": "probe",
+          "Usage": "probe now to generate a new reachability report",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "probe now to generate a new reachability report",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale ip",
+      "Short": "Show Tailscale IP addresses",
+      "Long": "Show Tailscale IP addresses for peer or service. Peer defaults to the current machine.",
+      "Usage": "tailscale ip [-1] [-4] [-6] [peer or service hostname or ip address]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "1",
+          "Usage": "only print one IP address",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "only print one IP address",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "4",
+          "Usage": "only print IPv4 address",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "only print IPv4 address",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "6",
+          "Usage": "only print IPv6 address",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "only print IPv6 address",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "assert",
+          "Usage": "assert that one of the node's IP(s) matches this IP address",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "assert that one of the node's IP(s) matches this IP address",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale dns",
+      "Short": "Diagnose the internal DNS forwarder",
+      "Long": "The 'tailscale dns' subcommand provides tools for diagnosing the internal DNS\nforwarder (100.100.100.100).\n\nFor more information about the DNS functionality built into Tailscale, refer to\nhttps://tailscale.com/kb/1054/dns.",
+      "Usage": "tailscale dns status [--all] [--json]\ntailscale dns query [--json] <name> [type]",
+      "Exec": false,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale dns status",
+      "Short": "Print the current DNS status and configuration",
+      "Long": "The 'tailscale dns status' subcommand prints the current DNS status and\nconfiguration, including:\n\n- Whether the built-in DNS forwarder is enabled.\n\n- The MagicDNS configuration provided by the coordination server.\n\n- Details on which resolver(s) Tailscale believes the system is using by\n  default.\n\nThe --all flag can be used to output advanced debugging information, including\nfallback resolvers, nameservers, certificate domains, extra records, and the\nexit node filtered set.\n\n=== Contents of the MagicDNS configuration ===\n\nThe MagicDNS configuration is provided by the coordination server to the client\nand includes the following components:\n\n- MagicDNS enablement status: Indicates whether MagicDNS is enabled across the\n  entire tailnet.\n\n- MagicDNS Suffix: The DNS suffix used for devices within your tailnet.\n\n- DNS Name: The DNS name that other devices in the tailnet can use to reach this\n  device.\n\n- Resolvers: The preferred DNS resolver(s) to be used for resolving queries, in\n  order of preference. If no resolvers are listed here, the system defaults are\n  used.\n\n- Split DNS Routes: Custom DNS resolvers may be used to resolve hostnames in\n  specific domains, this is also known as a 'Split DNS' configuration. The\n  mapping of domains to their respective resolvers is provided here.\n\n- Certificate Domains: The DNS names for which the coordination server will\n  assist in provisioning TLS certificates.\n\n- Extra Records: Additional DNS records that the coordination server might\n  provide to the internal DNS resolver.\n\n- Exit Node Filtered Set: DNS suffixes that the node, when acting as an exit\n  node DNS proxy, will not answer.\n\nFor more information about the DNS functionality built into Tailscale, refer to\nhttps://tailscale.com/kb/1054/dns.",
+      "Usage": "tailscale dns status [--all] [--json]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "all",
+          "Usage": "outputs advanced debugging information",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "outputs advanced debugging information",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale dns query",
+      "Short": "Perform a DNS query",
+      "Long": "The 'tailscale dns query' subcommand performs a DNS query for the specified name\nusing the internal DNS forwarder (100.100.100.100).\n\nBy default, the DNS query will request an A record. Specify the record type as\na second argument after the name (e.g. AAAA, CNAME, MX, NS, PTR, SRV, TXT).\n\nThe output also provides information about the resolver(s) used to resolve the\nquery.",
+      "Usage": "tailscale dns query [--json] <name> [type]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale status",
+      "Short": "Show state of tailscaled and its connections",
+      "Long": "JSON FORMAT\n\nWarning: this format has changed between releases and might change more\nin the future.\n\nFor a description of the fields, see the \"type Status\" declaration at:\n\nhttps://github.com/tailscale/tailscale/blob/main/ipn/ipnstate/ipnstate.go\n\n(and be sure to select branch/tag that corresponds to the version\n of Tailscale you're running)",
+      "Usage": "tailscale status [--active] [--web] [--json]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "active",
+          "Usage": "filter output to only peers with active sessions (not applicable to web mode)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "filter output to only peers with active sessions (not applicable to web mode)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "browser",
+          "Usage": "open a browser in web mode",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "open a browser in web mode",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "header",
+          "Usage": "show column headers in table format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "show column headers in table format",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "json",
+          "Usage": "output in JSON format (WARNING: format subject to change)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format (WARNING: format subject to change)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "listen",
+          "Usage": "listen address for web mode; use port 0 for automatic",
+          "Default": "127.0.0.1:8384",
+          "Placeholder": "value",
+          "Help": "listen address for web mode; use port 0 for automatic",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "peers",
+          "Usage": "show status of peers",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "show status of peers",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "self",
+          "Usage": "show status of local machine",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "show status of local machine",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "web",
+          "Usage": "run webserver with HTML showing status",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run webserver with HTML showing status",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale metrics",
+      "Short": "Show Tailscale metrics",
+      "Long": "The 'tailscale metrics' command shows Tailscale user-facing metrics (as opposed\nto internal metrics printed by 'tailscale debug metrics').\n\nFor more information about Tailscale metrics, refer to\nhttps://tailscale.com/s/client-metrics",
+      "Usage": "tailscale metrics <subcommand> [flags]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale metrics print",
+      "Short": "Print current metric values in Prometheus text format",
+      "Long": "",
+      "Usage": "tailscale metrics print",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale metrics write",
+      "Short": "Write metric values to a file",
+      "Long": "The 'tailscale metrics write' command writes metric values to a text file provided as its\nonly argument. It's meant to be used alongside Prometheus node exporter, allowing Tailscale\nmetrics to be consumed and exported by the textfile collector.\n\nAs an example, to export Tailscale metrics on an Ubuntu system running node exporter, you\ncan regularly run 'tailscale metrics write /var/lib/prometheus/node-exporter/tailscaled.prom'\nusing cron or a systemd timer.",
+      "Usage": "tailscale metrics write <path>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale ping",
+      "Short": "Ping a host at the Tailscale layer, see how it routed",
+      "Long": "The 'tailscale ping' command pings a peer node from the Tailscale layer\nand reports which route it took for each response. The first ping or\nso will likely go over DERP (Tailscale's TCP relay protocol) while NAT\ntraversal finds a direct path through.\n\nIf 'tailscale ping' works but a normal ping does not, that means one\nside's operating system firewall is blocking packets; 'tailscale ping'\ndoes not inject packets into either side's TUN devices.\n\nBy default, 'tailscale ping' stops after 10 pings or once a direct\n(non-DERP) path has been established, whichever comes first.\n\nThe provided hostname must resolve to or be a Tailscale IP\n(e.g. 100.x.y.z) or a subnet IP advertised by a Tailscale\nrelay node.",
+      "Usage": "tailscale ping <hostname-or-IP>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "c",
+          "Usage": "max number of pings to send. 0 for infinity.",
+          "Default": "10",
+          "Placeholder": "value",
+          "Help": "max number of pings to send. 0 for infinity.",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "icmp",
+          "Usage": "do a ICMP-level ping (through WireGuard, but not the local host OS stack)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "do a ICMP-level ping (through WireGuard, but not the local host OS stack)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "peerapi",
+          "Usage": "try hitting the peer's peerapi HTTP server",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "try hitting the peer's peerapi HTTP server",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "size",
+          "Usage": "size of the ping message (disco pings only). 0 for minimum size.",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "size of the ping message (disco pings only). 0 for minimum size.",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "timeout",
+          "Usage": "timeout before giving up on a ping",
+          "Default": "5s",
+          "Placeholder": "value",
+          "Help": "timeout before giving up on a ping",
+          "Type": "time.Duration",
+          "Bool": false
+        },
+        {
+          "Name": "tsmp",
+          "Usage": "do a TSMP-level ping (through WireGuard, but not either host OS stack)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "do a TSMP-level ping (through WireGuard, but not either host OS stack)",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "until-direct",
+          "Usage": "stop once a direct path is established",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "stop once a direct path is established",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "verbose",
+          "Usage": "verbose output",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "verbose output",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale nc",
+      "Short": "Connect to a port on a host, connected to stdin/stdout",
+      "Long": "",
+      "Usage": "tailscale nc <hostname-or-IP> <port>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale ssh",
+      "Short": "SSH to a Tailscale machine",
+      "Long": "The 'tailscale ssh' command is an optional wrapper around the system 'ssh'\ncommand that's useful in some cases. Tailscale SSH does not require its use;\nmost users running the Tailscale SSH server will prefer to just use the normal\n'ssh' command or their normal SSH client.\n\nThe 'tailscale ssh' wrapper adds a few things:\n\n* It resolves the destination server name in its arguments using MagicDNS,\n  even if --accept-dns=false.\n* It works in userspace-networking mode, by supplying a ProxyCommand to the\n  system 'ssh' command that connects via a pipe through tailscaled.\n* It automatically checks the destination server's SSH host key against the\n  node's SSH host key as advertised via the Tailscale coordination server.",
+      "Usage": "tailscale ssh [user@]<host> [args...]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale funnel",
+      "Short": "Serve content and local servers on the internet",
+      "Long": "Funnel enables you to share a local server on the internet using Tailscale.\n\nTo share only within your tailnet, use `tailscale serve`\n\n<target> can be a file, directory, text, or most commonly the location to a service running on the\nlocal machine. The location to the location service can be expressed as a port number (e.g., 3000),\na partial URL (e.g., localhost:3000), or a full URL including a path (e.g., http://localhost:3000/foo).\nOn Unix-like systems, you can also specify a Unix domain socket (e.g., unix:/tmp/myservice.sock).\n\nEXAMPLES\n  - Expose an HTTP server running at 127.0.0.1:3000 in the foreground:\n    $ tailscale funnel 3000\n\n  - Expose an HTTP server running at 127.0.0.1:3000 in the background:\n    $ tailscale funnel --bg 3000\n\n  - Expose an HTTPS server with invalid or self-signed certificates at https://localhost:8443\n    $ tailscale funnel https+insecure://localhost:8443\n\n  - Expose a service listening on a Unix socket (Linux/macOS/BSD only):\n    $ tailscale funnel unix:/var/run/myservice.sock\n\nFor more examples and use cases visit our docs site https://tailscale.com/kb/1247/funnel-serve-use-cases",
+      "Usage": "tailscale funnel <target>\ntailscale funnel status [--json]\ntailscale funnel reset",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "bg",
+          "Usage": "Run the command as a background process (default false, when --service is set defaults to true).",
+          "Default": "default",
+          "Placeholder": "",
+          "Help": "Run the command as a background process (default false, when --service is set defaults to true).",
+          "Type": "*cli.bgBoolFlag",
+          "Bool": true
+        },
+        {
+          "Name": "https",
+          "Usage": "Expose an HTTPS server at the specified port (default mode)",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose an HTTPS server at the specified port (default mode)",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "proxy-protocol",
+          "Usage": "PROXY protocol version (1 or 2) for TCP forwarding",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "PROXY protocol version (1 or 2) for TCP forwarding",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "set-path",
+          "Usage": "Appends the specified path to the base URL for accessing the underlying service",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Appends the specified path to the base URL for accessing the underlying service",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "tcp",
+          "Usage": "Expose a TCP forwarder to forward raw TCP packets at the specified port",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose a TCP forwarder to forward raw TCP packets at the specified port",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "tls-terminated-tcp",
+          "Usage": "Expose a TCP forwarder to forward TLS-terminated TCP packets at the specified port",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose a TCP forwarder to forward TLS-terminated TCP packets at the specified port",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "yes",
+          "Usage": "Update without interactive prompts (default false)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "Update without interactive prompts (default false)",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "serve-set"
+    },
+    {
+      "Path": "tailscale funnel status",
+      "Short": "View current funnel configuration",
+      "Long": "",
+      "Usage": "tailscale funnel status [--json]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output JSON",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output JSON",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "serve-status"
+    },
+    {
+      "Path": "tailscale funnel reset",
+      "Short": "Reset current funnel config",
+      "Long": "",
+      "Usage": "tailscale funnel reset",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null,
+      "FlagSetName": "serve-reset"
+    },
+    {
+      "Path": "tailscale serve",
+      "Short": "Serve content and local servers on your tailnet",
+      "Long": "Tailscale Serve enables you to share a local server securely within your tailnet.\n\nTo share a local server on the internet, use `tailscale funnel`\n\n<target> can be a file, directory, text, or most commonly the location to a service running on the\nlocal machine. The location to the location service can be expressed as a port number (e.g., 3000),\na partial URL (e.g., localhost:3000), or a full URL including a path (e.g., http://localhost:3000/foo).\nOn Unix-like systems, you can also specify a Unix domain socket (e.g., unix:/tmp/myservice.sock).\n\nEXAMPLES\n  - Expose an HTTP server running at 127.0.0.1:3000 in the foreground:\n    $ tailscale serve 3000\n\n  - Expose an HTTP server running at 127.0.0.1:3000 in the background:\n    $ tailscale serve --bg 3000\n\n  - Expose an HTTPS server with invalid or self-signed certificates at https://localhost:8443\n    $ tailscale serve https+insecure://localhost:8443\n\n  - Expose a service listening on a Unix socket (Linux/macOS/BSD only):\n    $ tailscale serve unix:/var/run/myservice.sock\n\nFor more examples and use cases visit our docs site https://tailscale.com/kb/1247/funnel-serve-use-cases",
+      "Usage": "tailscale serve <target>\ntailscale serve status [--json]\ntailscale serve reset",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "accept-app-caps",
+          "Usage": "App capabilities to forward to the server (specify multiple capabilities with a comma-separated list)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "App capabilities to forward to the server (specify multiple capabilities with a comma-separated list)",
+          "Type": "*cli.acceptAppCapsFlag",
+          "Bool": false
+        },
+        {
+          "Name": "bg",
+          "Usage": "Run the command as a background process (default false, when --service is set defaults to true).",
+          "Default": "default",
+          "Placeholder": "",
+          "Help": "Run the command as a background process (default false, when --service is set defaults to true).",
+          "Type": "*cli.bgBoolFlag",
+          "Bool": true
+        },
+        {
+          "Name": "http",
+          "Usage": "Expose an HTTP server at the specified port",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose an HTTP server at the specified port",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "https",
+          "Usage": "Expose an HTTPS server at the specified port (default mode)",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose an HTTPS server at the specified port (default mode)",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "proxy-protocol",
+          "Usage": "PROXY protocol version (1 or 2) for TCP forwarding",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "PROXY protocol version (1 or 2) for TCP forwarding",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "service",
+          "Usage": "Serve for a service with distinct virtual IP instead on node itself.",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Serve for a service with distinct virtual IP instead on node itself.",
+          "Type": "*cli.serviceNameFlag",
+          "Bool": false
+        },
+        {
+          "Name": "set-path",
+          "Usage": "Appends the specified path to the base URL for accessing the underlying service",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "Appends the specified path to the base URL for accessing the underlying service",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "tcp",
+          "Usage": "Expose a TCP forwarder to forward raw TCP packets at the specified port",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose a TCP forwarder to forward raw TCP packets at the specified port",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "tls-terminated-tcp",
+          "Usage": "Expose a TCP forwarder to forward TLS-terminated TCP packets at the specified port",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "Expose a TCP forwarder to forward TLS-terminated TCP packets at the specified port",
+          "Type": "uint",
+          "Bool": false
+        },
+        {
+          "Name": "tun",
+          "Usage": "Forward all traffic to the local machine (default false), only supported for services. Refer to docs for more information.",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "Forward all traffic to the local machine (default false), only supported for services. Refer to docs for more information.",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "yes",
+          "Usage": "Update without interactive prompts (default false)",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "Update without interactive prompts (default false)",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "serve-set"
+    },
+    {
+      "Path": "tailscale serve status",
+      "Short": "View current serve configuration",
+      "Long": "",
+      "Usage": "tailscale serve status [--json]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output JSON",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output JSON",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "serve-status"
+    },
+    {
+      "Path": "tailscale serve reset",
+      "Short": "Reset current serve config",
+      "Long": "",
+      "Usage": "tailscale serve reset",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null,
+      "FlagSetName": "serve-reset"
+    },
+    {
+      "Path": "tailscale serve drain",
+      "Short": "Drain a service from the current node",
+      "Long": "Make the current node no longer accept new connections for the specified service.\nExisting connections will continue to work until they are closed, but no new connections will be accepted.\nUse this command to gracefully remove a service from the current node without disrupting existing connections.\n<service> should be a service name (e.g., svc:my-service).",
+      "Usage": "tailscale serve drain <service>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale serve clear",
+      "Short": "Remove all config for a service",
+      "Long": "Remove all handlers configured for the specified service.",
+      "Usage": "tailscale serve clear <service>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale serve advertise",
+      "Short": "Advertise this node as a service proxy to the tailnet",
+      "Long": "Advertise this node as a service proxy to the tailnet. This command is used\nto make the current node be considered as a service host for a service. This is\nuseful to bring a service back after it has been drained. (i.e. after running \n`tailscale serve drain <service>`). This is not needed if you are using `tailscale serve` to initialize a service.",
+      "Usage": "tailscale serve advertise <service>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale serve get-config",
+      "Short": "Get service configuration to save to a file",
+      "Long": "Get the configuration for services that this node is currently hosting in a\nformat that can later be provided to set-config. This can be used to declaratively set\nconfiguration for a service host.",
+      "Usage": "tailscale serve get-config <file> [--service=<service>] [--all]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "all",
+          "Usage": "read config from all services",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "read config from all services",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "service",
+          "Usage": "read config from a particular service",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "read config from a particular service",
+          "Type": "*cli.serviceNameFlag",
+          "Bool": false
+        }
+      ],
+      "FlagSetName": "serve-get-config"
+    },
+    {
+      "Path": "tailscale serve set-config",
+      "Short": "Define service configuration from a file",
+      "Long": "Read the provided configuration file and use it to declaratively set the configuration\nfor either a single service, or for all services that this node is hosting. If --service is specified,\nall endpoint handlers for that service are overwritten. If --all is specified, all endpoint handlers for\nall services are overwritten.\n\nFor information on the file format, see tailscale.com/kb/1589/tailscale-services-configuration-file",
+      "Usage": "tailscale serve set-config <file> [--service=<service>] [--all]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "all",
+          "Usage": "apply config to all services",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "apply config to all services",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "service",
+          "Usage": "apply config to a particular service",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "apply config to a particular service",
+          "Type": "*cli.serviceNameFlag",
+          "Bool": false
+        }
+      ],
+      "FlagSetName": "serve-set-config"
+    },
+    {
+      "Path": "tailscale service",
+      "Short": "Interact with Tailscale Services",
+      "Long": "The 'tailscale service' command groups subcommands for Tailscale Services.\n\nA Tailscale Service is a virtual service with its own IP addresses. Which\nServices this node can reach is determined by the tailnet's ACLs. Use the 'list'\nsubcommand to see the Services currently available to this node.",
+      "Usage": "tailscale service",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale service list",
+      "Short": "List the Tailscale Services your node can access",
+      "Long": "",
+      "Usage": "tailscale service list",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale version",
+      "Short": "Print Tailscale version",
+      "Long": "",
+      "Usage": "tailscale version [flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "daemon",
+          "Usage": "also print local node's daemon version",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "also print local node's daemon version",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "track",
+          "Usage": "which track to check for updates: \"stable\", \"release-candidate\", or \"unstable\" (dev); empty means same as current",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "which track to check for updates: \"stable\", \"release-candidate\", or \"unstable\" (dev); empty means same as current",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "upstream",
+          "Usage": "fetch and print the latest upstream release version from pkgs.tailscale.com",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "fetch and print the latest upstream release version from pkgs.tailscale.com",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale web",
+      "Short": "Run a web server for controlling Tailscale",
+      "Long": "\"tailscale web\" runs a webserver for controlling the Tailscale daemon.\n\nIt's primarily intended for use on Synology, QNAP, and other\nNAS devices where a web interface is the natural place to control\nTailscale, as opposed to a CLI or a native app.",
+      "Usage": "tailscale web [flags]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "cgi",
+          "Usage": "run as CGI script",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run as CGI script",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "listen",
+          "Usage": "listen address; use port 0 for automatic",
+          "Default": "localhost:8088",
+          "Placeholder": "value",
+          "Help": "listen address; use port 0 for automatic",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "origin",
+          "Usage": "origin at which the web UI is served (if behind a reverse proxy or used with cgi)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "origin at which the web UI is served (if behind a reverse proxy or used with cgi)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "prefix",
+          "Usage": "URL prefix added to requests (for cgi or reverse proxies)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "URL prefix added to requests (for cgi or reverse proxies)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "readonly",
+          "Usage": "run web UI in read-only mode",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run web UI in read-only mode",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale file",
+      "Short": "Send or receive files",
+      "Long": "",
+      "Usage": "tailscale file <cp|get> ...",
+      "Exec": false,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale file cp",
+      "Short": "Copy file(s) to a host",
+      "Long": "",
+      "Usage": "tailscale file cp <files...> <target>:",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "name",
+          "Usage": "alternate filename to use, especially useful when <file> is \"-\" (stdin)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "alternate filename to use, especially useful when <file> is \"-\" (stdin)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "targets",
+          "Usage": "list possible file cp targets",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "list possible file cp targets",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "update-interval",
+          "Usage": "how often to repaint the progress line; zero or negative disables progress display entirely",
+          "Default": "250ms",
+          "Placeholder": "value",
+          "Help": "how often to repaint the progress line; zero or negative disables progress display entirely",
+          "Type": "time.Duration",
+          "Bool": false
+        },
+        {
+          "Name": "verbose",
+          "Usage": "verbose output",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "verbose output",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale file get",
+      "Short": "Move files out of the Tailscale file inbox",
+      "Long": "",
+      "Usage": "tailscale file get [--wait] [--verbose] [--conflict=(skip|overwrite|rename)] <target-directory>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "conflict",
+          "Usage": "`behavior` when a conflicting (same-named) file already exists in the target directory.\n\tskip:       skip conflicting files: leave them in the taildrop inbox and print an error. get any non-conflicting files\n\toverwrite:  overwrite existing file\n\trename:     write to a new number-suffixed filename",
+          "Default": "skip",
+          "Placeholder": "behavior",
+          "Help": "behavior when a conflicting (same-named) file already exists in the target directory.\n\tskip:       skip conflicting files: leave them in the taildrop inbox and print an error. get any non-conflicting files\n\toverwrite:  overwrite existing file\n\trename:     write to a new number-suffixed filename",
+          "Type": "*cli.onConflict",
+          "Bool": false
+        },
+        {
+          "Name": "loop",
+          "Usage": "run get in a loop, receiving files as they come in",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run get in a loop, receiving files as they come in",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "verbose",
+          "Usage": "verbose output",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "verbose output",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "wait",
+          "Usage": "wait for a file to arrive if inbox is empty",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "wait for a file to arrive if inbox is empty",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale bugreport",
+      "Short": "Print a shareable identifier to help diagnose issues",
+      "Long": "",
+      "Usage": "tailscale bugreport [note]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "diagnose",
+          "Usage": "run additional in-depth checks",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "run additional in-depth checks",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "record",
+          "Usage": "if true, pause and then write another bugreport",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "if true, pause and then write another bugreport",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale cert",
+      "Short": "Get TLS certs",
+      "Long": "",
+      "Usage": "tailscale cert [flags] <domain>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "cert-file",
+          "Usage": "output cert file or \"-\" for stdout; defaults to DOMAIN.crt if --cert-file and --key-file are both unset",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "output cert file or \"-\" for stdout; defaults to DOMAIN.crt if --cert-file and --key-file are both unset",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "key-file",
+          "Usage": "output key file or \"-\" for stdout; defaults to DOMAIN.key if --cert-file and --key-file are both unset",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "output key file or \"-\" for stdout; defaults to DOMAIN.key if --cert-file and --key-file are both unset",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "min-validity",
+          "Usage": "ensure the certificate is valid for at least this duration; the output certificate is never expired if this flag is unset or 0, but the lifetime may vary; the maximum allowed min-validity depends on the CA",
+          "Default": "0s",
+          "Placeholder": "value",
+          "Help": "ensure the certificate is valid for at least this duration; the output certificate is never expired if this flag is unset or 0, but the lifetime may vary; the maximum allowed min-validity depends on the CA",
+          "Type": "time.Duration",
+          "Bool": false
+        },
+        {
+          "Name": "serve-demo",
+          "Usage": "if true, serve on port :443 using the cert as a demo, instead of writing out the files to disk",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "if true, serve on port :443 using the cert as a demo, instead of writing out the files to disk",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale lock",
+      "Short": "Manage tailnet lock",
+      "Long": "Manage tailnet lock",
+      "Usage": "tailscale lock <subcommand> [arguments...]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale lock init",
+      "Short": "Initialize tailnet lock",
+      "Long": "The 'tailscale lock init' command initializes tailnet lock for the\nentire tailnet. The tailnet lock keys specified are those initially\ntrusted to sign nodes or to make further changes to tailnet lock.\n\nYou can identify the tailnet lock key for a node you wish to trust by\nrunning 'tailscale lock' on that node, and copying the node's tailnet\nlock key.\n\nTo disable tailnet lock, use the 'tailscale lock disable' command\nalong with one of the disablement secrets.\nThe number of disablement secrets to be generated is specified using the\n--gen-disablements flag. Initializing tailnet lock requires at least\none disablement.\n\nIf --gen-disablement-for-support is specified, an additional disablement secret\nwill be generated and transmitted to Tailscale, which support can use to disable\ntailnet lock. We recommend setting this flag.",
+      "Usage": "tailscale lock init [--gen-disablement-for-support] --gen-disablements N <trusted-key>...",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "confirm",
+          "Usage": "do not prompt for confirmation",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "do not prompt for confirmation",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "gen-disablement-for-support",
+          "Usage": "generates and transmits a disablement secret for Tailscale support",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "generates and transmits a disablement secret for Tailscale support",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "gen-disablements",
+          "Usage": "number of disablement secrets to generate",
+          "Default": "1",
+          "Placeholder": "value",
+          "Help": "number of disablement secrets to generate",
+          "Type": "int",
+          "Bool": false
+        }
+      ],
+      "FlagSetName": "lock init"
+    },
+    {
+      "Path": "tailscale lock status",
+      "Short": "Output the state of tailnet lock",
+      "Long": "",
+      "Usage": "tailscale lock status",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "*jsonoutput.SchemaVersion",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "lock status"
+    },
+    {
+      "Path": "tailscale lock add",
+      "Short": "Add one or more trusted signing keys to tailnet lock",
+      "Long": "",
+      "Usage": "tailscale lock add <public-key>...",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale lock remove",
+      "Short": "Remove one or more trusted signing keys from tailnet lock",
+      "Long": "",
+      "Usage": "tailscale lock remove [--re-sign=false] <public-key>...",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "re-sign",
+          "Usage": "resign signatures which would be invalidated by removal of trusted signing keys",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "resign signatures which would be invalidated by removal of trusted signing keys",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "lock remove"
+    },
+    {
+      "Path": "tailscale lock sign",
+      "Short": "Sign a node or pre-approved auth key",
+      "Long": "Either:\n  - signs a node key and transmits the signature to the coordination\n    server, or\n  - signs a pre-approved auth key, printing it in a form that can be\n    used to bring up nodes under tailnet lock\n\nIf any of the key arguments begin with \"file:\", the key is retrieved from\nthe file at the path specified in the argument suffix.",
+      "Usage": "tailscale lock sign <node-key> [<rotation-key>]\ntailscale lock sign <auth-key>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale lock disable",
+      "Short": "Consume a disablement secret to shut down tailnet lock for the tailnet",
+      "Long": "The 'tailscale lock disable' command uses the specified disablement\nsecret to disable tailnet lock.\n\nIf tailnet lock is re-enabled, new disablement secrets can be generated.\n\nOnce this secret is used, it has been distributed\nto all nodes in the tailnet and should be considered public.",
+      "Usage": "tailscale lock disable <disablement-secret>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale lock disablement-kdf",
+      "Short": "Compute a disablement value from a disablement secret (advanced users only)",
+      "Long": "Compute a disablement value from a disablement secret (advanced users only)",
+      "Usage": "tailscale lock disablement-kdf <hex-encoded-disablement-secret>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale lock log",
+      "Short": "List changes applied to tailnet lock",
+      "Long": "List changes applied to tailnet lock",
+      "Usage": "tailscale lock log [--limit N]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "*jsonoutput.SchemaVersion",
+          "Bool": true
+        },
+        {
+          "Name": "limit",
+          "Usage": "max number of updates to list",
+          "Default": "50",
+          "Placeholder": "value",
+          "Help": "max number of updates to list",
+          "Type": "int",
+          "Bool": false
+        }
+      ],
+      "FlagSetName": "lock log"
+    },
+    {
+      "Path": "tailscale lock local-disable",
+      "Short": "Disable tailnet lock for this node only",
+      "Long": "The 'tailscale lock local-disable' command disables tailnet lock for only\nthe current node.\n\nIf the current node is locked out, this does not mean that it can initiate\nconnections in a tailnet with tailnet lock enabled. Rather, this means\nthat the current node will accept traffic from other nodes in the tailnet\nthat are locked out.",
+      "Usage": "tailscale lock local-disable",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale lock revoke-keys",
+      "Short": "Revoke compromised tailnet-lock keys",
+      "Long": "Retroactively revoke the specified tailnet lock keys (tlpub:abc).\n\nRevoked keys are prevented from being used in the future. Any nodes previously signed\nby revoked keys lose their authorization and must be signed again.\n\nRevocation is a multi-step process that requires several signing nodes to `--cosign` the revocation. Use `tailscale lock remove` instead if the key has not been compromised.\n\n1. To start, run `tailscale revoke-keys <tlpub-keys>` with the tailnet lock keys to revoke.\n2. Re-run the `--cosign` command output by `revoke-keys` on other signing nodes. Use the\n   most recent command output on the next signing node in sequence.\n3. Once the number of `--cosign`s is greater than the number of keys being revoked,\n   run the command one final time with `--finish` instead of `--cosign`.",
+      "Usage": "tailscale lock revoke-keys <tailnet-lock-key>...\n  revoke-keys [--cosign] [--finish] <recovery-blob>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "cosign",
+          "Usage": "continue generating the recovery using the tailnet lock key on this device and the provided recovery blob",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "continue generating the recovery using the tailnet lock key on this device and the provided recovery blob",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "finish",
+          "Usage": "finish the recovery process by transmitting the revocation",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "finish the recovery process by transmitting the revocation",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "fork-from",
+          "Usage": "parent AUM hash to rewrite from (advanced users only)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "parent AUM hash to rewrite from (advanced users only)",
+          "Type": "string",
+          "Bool": false
+        }
+      ],
+      "FlagSetName": "lock revoke-keys"
+    },
+    {
+      "Path": "tailscale licenses",
+      "Short": "Get open source license information",
+      "Long": "Get open source license information",
+      "Usage": "tailscale licenses",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale exit-node",
+      "Short": "Show machines on your tailnet configured as exit nodes",
+      "Long": "",
+      "Usage": "tailscale exit-node [flags]",
+      "Exec": false,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale exit-node list",
+      "Short": "Show exit nodes",
+      "Long": "",
+      "Usage": "tailscale exit-node list [flags]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "filter",
+          "Usage": "filter exit nodes by country",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "filter exit nodes by country",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale exit-node suggest",
+      "Short": "Suggest the best available exit node",
+      "Long": "",
+      "Usage": "tailscale exit-node suggest",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "force-probe",
+          "Usage": "HIDDEN: perform a routecheck probe before suggesting",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "HIDDEN: perform a routecheck probe before suggesting",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale update",
+      "Short": "Update Tailscale to the latest/different version",
+      "Long": "",
+      "Usage": "tailscale update",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "dry-run",
+          "Usage": "print what update would do without doing it, or prompts",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "print what update would do without doing it, or prompts",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "track",
+          "Usage": "which track to check for updates: \"stable\", \"release-candidate\", or \"unstable\" (dev); empty means same as current",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "which track to check for updates: \"stable\", \"release-candidate\", or \"unstable\" (dev); empty means same as current",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "version",
+          "Usage": "explicit version to update/downgrade to",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "explicit version to update/downgrade to",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "yes",
+          "Usage": "update without interactive prompts",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "update without interactive prompts",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale whois",
+      "Short": "Show the machine and user associated with a Tailscale IP (v4 or v6)",
+      "Long": "'tailscale whois' shows the machine and user associated with a Tailscale IP (v4 or v6).",
+      "Usage": "tailscale whois [--json] ip[:port]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "proto",
+          "Usage": "protocol; one of \"tcp\" or \"udp\"; empty means both",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "protocol; one of \"tcp\" or \"udp\"; empty means both",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale whoami",
+      "Short": "Show the machine and user identity of the current machine",
+      "Long": "'tailscale whoami' shows the machine and user identity of the current machine.\n\tIt is equivalent to running 'tailscale whois' against one of the current machine's own Tailscale IP addresses.",
+      "Usage": "tailscale whoami [--json]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "json",
+          "Usage": "output in JSON format",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "output in JSON format",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug",
+      "Short": "Debug commands",
+      "Long": "HIDDEN: \"tailscale debug\" contains misc debug facilities; it is not a stable interface.",
+      "Usage": "tailscale debug <debug-flags | subcommand>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "cpu-profile",
+          "Usage": "if non-empty, grab a CPU profile for --profile-seconds seconds and write it to this file; - for stdout",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "if non-empty, grab a CPU profile for --profile-seconds seconds and write it to this file; - for stdout",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "file",
+          "Usage": "get, delete:NAME, or NAME",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "get, delete:NAME, or NAME",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "mem-profile",
+          "Usage": "if non-empty, grab a memory profile and write it to this file; - for stdout",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "if non-empty, grab a memory profile and write it to this file; - for stdout",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "profile-seconds",
+          "Usage": "number of seconds to run a CPU profile for, when --cpu-profile is non-empty",
+          "Default": "15",
+          "Placeholder": "value",
+          "Help": "number of seconds to run a CPU profile for, when --cpu-profile is non-empty",
+          "Type": "int",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug derp-map",
+      "Short": "Print DERP map",
+      "Long": "",
+      "Usage": "tailscale debug derp-map",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug component-logs",
+      "Short": "Enable/disable debug logs for a component",
+      "Long": "",
+      "Usage": "tailscale debug component-logs [magicsock|sockstats|syspolicy]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "for",
+          "Usage": "how long to enable debug logs for; zero or negative means to disable",
+          "Default": "1h0m0s",
+          "Placeholder": "value",
+          "Help": "how long to enable debug logs for; zero or negative means to disable",
+          "Type": "time.Duration",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug daemon-goroutines",
+      "Short": "Print tailscaled's goroutines",
+      "Long": "",
+      "Usage": "tailscale debug daemon-goroutines",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug daemon-logs",
+      "Short": "Watch tailscaled's server logs",
+      "Long": "",
+      "Usage": "tailscale debug daemon-logs",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "time",
+          "Usage": "include client time",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "include client time",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "verbose",
+          "Usage": "verbosity level",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "verbosity level",
+          "Type": "int",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug daemon-bus-events",
+      "Short": "Watch events on the tailscaled bus",
+      "Long": "",
+      "Usage": "tailscale debug daemon-bus-events",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug daemon-bus-graph",
+      "Short": "Print graph for the tailscaled bus",
+      "Long": "",
+      "Usage": "tailscale debug daemon-bus-graph",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "format",
+          "Usage": "output format [json/dot]",
+          "Default": "json",
+          "Placeholder": "value",
+          "Help": "output format [json/dot]",
+          "Type": "string",
+          "Bool": false
+        }
+      ],
+      "FlagSetName": "debug-bus-graph"
+    },
+    {
+      "Path": "tailscale debug daemon-bus-queues",
+      "Short": "Print event bus queue depths per client",
+      "Long": "",
+      "Usage": "tailscale debug daemon-bus-queues",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug metrics",
+      "Short": "Print tailscaled's metrics",
+      "Long": "",
+      "Usage": "tailscale debug metrics",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "watch",
+          "Usage": "print JSON dump of delta values",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "print JSON dump of delta values",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug env",
+      "Short": "Print cmd/tailscale environment",
+      "Long": "",
+      "Usage": "tailscale debug env",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug stat",
+      "Short": "Stat a file",
+      "Long": "",
+      "Usage": "tailscale debug stat <files...>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug hostinfo",
+      "Short": "Print hostinfo",
+      "Long": "",
+      "Usage": "tailscale debug hostinfo",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug local-creds",
+      "Short": "Print how to access Tailscale LocalAPI",
+      "Long": "",
+      "Usage": "tailscale debug local-creds",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug localapi",
+      "Short": "Call a LocalAPI method directly",
+      "Long": "",
+      "Usage": "tailscale debug localapi [<method>] <path> [<body| \"-\">]",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "v",
+          "Usage": "verbose; dump HTTP headers",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "verbose; dump HTTP headers",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug restun",
+      "Short": "Force a magicsock restun",
+      "Long": "",
+      "Usage": "tailscale debug restun",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug rebind",
+      "Short": "Force a magicsock rebind",
+      "Long": "",
+      "Usage": "tailscale debug rebind",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug rotate-disco-key",
+      "Short": "Rotate the discovery key",
+      "Long": "",
+      "Usage": "tailscale debug rotate-disco-key",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug derp-set-on-demand",
+      "Short": "Enable DERP on-demand mode (breaks reachability)",
+      "Long": "",
+      "Usage": "tailscale debug derp-set-on-demand",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug derp-unset-on-demand",
+      "Short": "Disable DERP on-demand mode",
+      "Long": "",
+      "Usage": "tailscale debug derp-unset-on-demand",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug break-tcp-conns",
+      "Short": "Break any open TCP connections from the daemon",
+      "Long": "",
+      "Usage": "tailscale debug break-tcp-conns",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug break-derp-conns",
+      "Short": "Break any open DERP connections from the daemon",
+      "Long": "",
+      "Usage": "tailscale debug break-derp-conns",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug pick-new-derp",
+      "Short": "Switch to some other random DERP home region for a short time",
+      "Long": "",
+      "Usage": "tailscale debug pick-new-derp",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug force-prefer-derp",
+      "Short": "Prefer the given region ID if reachable (until restart, or 0 to clear)",
+      "Long": "",
+      "Usage": "tailscale debug force-prefer-derp",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug force-netmap-update",
+      "Short": "Force a full no-op netmap update (for load testing)",
+      "Long": "",
+      "Usage": "tailscale debug force-netmap-update",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug reload-config",
+      "Short": "Reload config",
+      "Long": "",
+      "Usage": "tailscale debug reload-config",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug control-knobs",
+      "Short": "See current control knobs",
+      "Long": "",
+      "Usage": "tailscale debug control-knobs",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug prefs",
+      "Short": "Print prefs",
+      "Long": "",
+      "Usage": "tailscale debug prefs",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "pretty",
+          "Usage": "if true, pretty-print output",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "if true, pretty-print output",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug watch-ipn",
+      "Short": "Subscribe to IPN message bus",
+      "Long": "",
+      "Usage": "tailscale debug watch-ipn",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "count",
+          "Usage": "exit after printing this many statuses, or 0 to keep going forever",
+          "Default": "0",
+          "Placeholder": "value",
+          "Help": "exit after printing this many statuses, or 0 to keep going forever",
+          "Type": "int",
+          "Bool": false
+        },
+        {
+          "Name": "engine-updates",
+          "Usage": "set NotifyWatchEngineUpdates: send Engine updates",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyWatchEngineUpdates: send Engine updates",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "health-actions",
+          "Usage": "set NotifyHealthActions: include PrimaryActions in health.State",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyHealthActions: include PrimaryActions in health.State",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial",
+          "Usage": "include the initial backend State and Prefs in the first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "include the initial backend State and Prefs in the first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial-client-version",
+          "Usage": "set NotifyInitialClientVersion: send current ClientVersion in first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyInitialClientVersion: send current ClientVersion in first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial-drive-shares",
+          "Usage": "set NotifyInitialDriveShares: send current Taildrive Shares in first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyInitialDriveShares: send current Taildrive Shares in first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial-health",
+          "Usage": "set NotifyInitialHealthState: send current health.State in first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyInitialHealthState: send current health.State in first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial-outgoing-files",
+          "Usage": "set NotifyInitialOutgoingFiles: send current Taildrop OutgoingFiles in first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyInitialOutgoingFiles: send current Taildrop OutgoingFiles in first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial-status",
+          "Usage": "set NotifyInitialStatus: send current ipnstate.Status in first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyInitialStatus: send current ipnstate.Status in first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "initial-suggested-exit-node",
+          "Usage": "set NotifyInitialSuggestedExitNode: send current SuggestedExitNode in first message",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyInitialSuggestedExitNode: send current SuggestedExitNode in first message",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "peer-changes",
+          "Usage": "set NotifyPeerChanges: send PeersChanged and PeersRemoved updates",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "set NotifyPeerChanges: send PeersChanged and PeersRemoved updates",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "peer-patches",
+          "Usage": "set NotifyPeerPatches: send narrow per-field peer patches",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "set NotifyPeerPatches: send narrow per-field peer patches",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "peer-wireguard-state",
+          "Usage": "set NotifyPeerWireGuardState: send WireGuard session state notifications",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "set NotifyPeerWireGuardState: send WireGuard session state notifications",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug netmap",
+      "Short": "Print the current network map",
+      "Long": "",
+      "Usage": "tailscale debug netmap",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug via",
+      "Short": "Convert between site-specific IPv4 CIDRs and IPv6 'via' routes",
+      "Long": "",
+      "Usage": "tailscale debug via <site-id> <v4-cidr>\ntailscale debug via <v6-route>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug ts2021",
+      "Short": "Debug ts2021 protocol connectivity",
+      "Long": "",
+      "Usage": "tailscale debug ts2021",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "ace",
+          "Usage": "if non-empty, use this ACE server IP/hostname as a candidate path",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "if non-empty, use this ACE server IP/hostname as a candidate path",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "connect-ip",
+          "Usage": "if non-empty, dial this IP for the noise connection instead of resolving the host, keeping the host for the key fetch, SNI, and Host header",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "if non-empty, dial this IP for the noise connection instead of resolving the host, keeping the host for the key fetch, SNI, and Host header",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "dial-plan",
+          "Usage": "if non-empty, use this JSON file to configure the dial plan",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "if non-empty, use this JSON file to configure the dial plan",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "force-port",
+          "Usage": "if non-empty (\"80\" or \"443\"), only dial the noise connection on this port; by default port 80 is tried first with a port 443 fallback",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "if non-empty (\"80\" or \"443\"), only dial the noise connection on this port; by default port 80 is tried first with a port 443 fallback",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "host",
+          "Usage": "hostname of control plane",
+          "Default": "controlplane.tailscale.com",
+          "Placeholder": "value",
+          "Help": "hostname of control plane",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "verbose",
+          "Usage": "be extra verbose",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "be extra verbose",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "version",
+          "Usage": "protocol version",
+          "Default": "148",
+          "Placeholder": "value",
+          "Help": "protocol version",
+          "Type": "int",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug set-expire",
+      "Short": "Manipulate node key expiry for testing",
+      "Long": "",
+      "Usage": "tailscale debug set-expire --in=1m",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "in",
+          "Usage": "if non-zero, set node key to expire this duration from now",
+          "Default": "0s",
+          "Placeholder": "value",
+          "Help": "if non-zero, set node key to expire this duration from now",
+          "Type": "time.Duration",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug dev-store-set",
+      "Short": "Set a key/value pair during development",
+      "Long": "",
+      "Usage": "tailscale debug dev-store-set",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "danger",
+          "Usage": "accept danger",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "accept danger",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "store-set"
+    },
+    {
+      "Path": "tailscale debug derp",
+      "Short": "Test a DERP configuration",
+      "Long": "",
+      "Usage": "tailscale debug derp",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug capture",
+      "Short": "Stream pcaps for debugging",
+      "Long": "",
+      "Usage": "tailscale debug capture",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "o",
+          "Usage": "path to stream the pcap (or - for stdout), leave empty to start wireshark",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "path to stream the pcap (or - for stdout), leave empty to start wireshark",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug portmap",
+      "Short": "Run portmap debugging",
+      "Long": "",
+      "Usage": "tailscale debug portmap",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "duration",
+          "Usage": "timeout for port mapping",
+          "Default": "5s",
+          "Placeholder": "value",
+          "Help": "timeout for port mapping",
+          "Type": "time.Duration",
+          "Bool": false
+        },
+        {
+          "Name": "gateway-addr",
+          "Usage": "override gateway IP (must also pass --self-addr)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "override gateway IP (must also pass --self-addr)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "log-http",
+          "Usage": "print all HTTP requests and responses to the log",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "print all HTTP requests and responses to the log",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "self-addr",
+          "Usage": "override self IP (must also pass --gateway-addr)",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "override self IP (must also pass --gateway-addr)",
+          "Type": "string",
+          "Bool": false
+        },
+        {
+          "Name": "type",
+          "Usage": "portmap debug type (one of \"\", \"pmp\", \"pcp\", or \"upnp\")",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "portmap debug type (one of \"\", \"pmp\", \"pcp\", or \"upnp\")",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug peer-endpoint-changes",
+      "Short": "Print debug information about a peer's endpoint changes",
+      "Long": "",
+      "Usage": "tailscale debug peer-endpoint-changes <hostname-or-IP>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug dial-types",
+      "Short": "Print debug information about connecting to a given host or IP",
+      "Long": "",
+      "Usage": "tailscale debug dial-types <hostname-or-IP> <port>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "network",
+          "Usage": "network type to dial (\"tcp\", \"udp\", etc.)",
+          "Default": "tcp",
+          "Placeholder": "value",
+          "Help": "network type to dial (\"tcp\", \"udp\", etc.)",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug resolve",
+      "Short": "Does a DNS lookup",
+      "Long": "",
+      "Usage": "tailscale debug resolve <hostname>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "net",
+          "Usage": "network type to resolve (ip, ip4, ip6)",
+          "Default": "ip",
+          "Placeholder": "value",
+          "Help": "network type to resolve (ip, ip4, ip6)",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug go-buildinfo",
+      "Short": "Print Go's runtime/debug.BuildInfo",
+      "Long": "",
+      "Usage": "tailscale debug go-buildinfo",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug peer-relay-servers",
+      "Short": "Print the current set of candidate peer relay servers",
+      "Long": "",
+      "Usage": "tailscale debug peer-relay-servers",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug test-risk",
+      "Short": "Do a fake risky action",
+      "Long": "",
+      "Usage": "tailscale debug test-risk",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": [
+        {
+          "Name": "accept-risk",
+          "Usage": "comma-separated list of accepted risks",
+          "Default": "",
+          "Placeholder": "value",
+          "Help": "comma-separated list of accepted risks",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale debug statedir",
+      "Short": "Print the location of the state directory (if any)",
+      "Long": "",
+      "Usage": "tailscale debug statedir",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug peer-relay-sessions",
+      "Short": "Print the current set of active peer relay sessions relayed through this node",
+      "Long": "",
+      "Usage": "tailscale debug peer-relay-sessions",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale debug clear-netmap-cache",
+      "Short": "Remove and discard cached network maps (if any)",
+      "Long": "",
+      "Usage": "tailscale debug clear-netmap-cache",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale drive",
+      "Short": "Share a directory with your tailnet",
+      "Long": "Taildrive allows you to share directories with other machines on your tailnet.\n\nIn order to share folders, your node needs to have the node attribute \"drive:share\".\n\nIn order to access shares, your node needs to have the node attribute \"drive:access\".\n\nFor example, to enable sharing and accessing shares for all member nodes:\n\n  \"nodeAttrs\": [\n    {\n      \"target\": [\"autogroup:member\"],\n      \"attr\": [\n        \"drive:share\",\n        \"drive:access\",\n      ],\n    }]\n\nEach share is identified by a name and points to a directory at a specific path. For example, to share the path /Users/me/Documents under the name \"docs\", you would run:\n\n  $ tailscale drive share docs /Users/me/Documents\n\nNote that the system forces share names to lowercase to avoid problems with clients that don't support case-sensitive filenames.\n\nShare names may only contain the letters a-z, underscore _, parentheses (), or spaces. Leading and trailing spaces are omitted.\n\nAll Tailscale shares have a globally unique path consisting of the tailnet, the machine name and the share name. For example, if the above share was created on the machine \"mylaptop\" on the tailnet \"mydomain.com\", the share's path would be:\n\n  /mydomain.com/mylaptop/docs\n\nIn order to access this share, other machines on the tailnet can connect to the above path on a WebDAV server running at 100.100.100.100:8080, for example:\n\n  http://100.100.100.100:8080/mydomain.com/mylaptop/docs\n\nPermissions to access shares are controlled via ACLs. For example, to give the group \"home\" read-only access to the above share, use the below ACL grant:\n\n  \"grants\": [\n    {\n      \"src\": [\"group:home\"],\n      \"dst\": [\"mylaptop\"],\n      \"app\": {\n        \"tailscale.com/cap/drive\": [{\n          \"shares\": [\"docs\"],\n          \"access\": \"ro\"\n        }]\n      }\n    }]\n\nWhenever anyone in the group \"home\" connects to the share, they connect as if they are using your local machine user. They'll be able to read the same files as your user, and if they create files, those files will be owned by your user.\n\nIf you want a share to be accessed as a different user, you can use sudo to accomplish this. For example, to create the aforementioned share as \"theuser\", you could run:\n\n  $ sudo -u theuser tailscale drive share docs /Users/theuser/Documents\n\nOn small tailnets, it may be convenient to categorically give all users full access to their own shares. That can be accomplished with the below grant.\n\n  \"grants\": [\n\t{\n\t  \"src\": [\"autogroup:member\"],\n\t  \"dst\": [\"autogroup:self\"],\n\t  \"app\": {\n\t    \"tailscale.com/cap/drive\": [{\n\t\t  \"shares\": [\"*\"],\n\t\t  \"access\": \"rw\"\n\t    }]\n\t  }\n\t}]\n\nYou can rename shares, for example you could rename the above share by running:\n\n  $ tailscale drive rename docs newdocs\n\nYou can remove shares by name, for example you could remove the above share by running:\n\n  $ tailscale drive unshare newdocs\n\nYou can get a list of currently published shares by running:\n\n  $ tailscale drive list",
+      "Usage": "tailscale drive share <name> <path>\ntailscale drive rename <oldname> <newname>\ntailscale drive unshare <name>\ntailscale drive list",
+      "Exec": false,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale drive share",
+      "Short": "[ALPHA] Create or modify a share",
+      "Long": "",
+      "Usage": "tailscale drive share <name> <path>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale drive rename",
+      "Short": "[ALPHA] Rename a share",
+      "Long": "",
+      "Usage": "tailscale drive rename <oldname> <newname>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale drive unshare",
+      "Short": "[ALPHA] Remove a share",
+      "Long": "",
+      "Usage": "tailscale drive unshare <name>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale drive list",
+      "Short": "[ALPHA] List current shares",
+      "Long": "",
+      "Usage": "tailscale drive list",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale id-token",
+      "Short": "Fetch an OIDC id-token for the Tailscale machine",
+      "Long": "HIDDEN: ",
+      "Usage": "tailscale id-token <aud>",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale systray",
+      "Short": "Run a systray application to manage Tailscale",
+      "Long": "Run a systray application to manage Tailscale.",
+      "Usage": "tailscale systray",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "theme",
+          "Usage": "color theme for Tailscale icon: dark, dark:nobg, light, light:nobg",
+          "Default": "dark",
+          "Placeholder": "value",
+          "Help": "color theme for Tailscale icon: dark, dark:nobg, light, light:nobg",
+          "Type": "string",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale appc-routes",
+      "Short": "Print the current app connector routes",
+      "Long": "The 'tailscale appc-routes' command prints the current App Connector route status.\n\nBy default this command prints the domains configured in the app connector configuration and how many routes have been\nlearned for each domain.\n\n--all prints the routes learned from the domains configured in the app connector configuration; and any extra routes provided\nin the policy app connector 'routes' field.\n\n--map prints the routes learned from the domains configured in the app connector configuration.\n\n-n prints the total number of routes advertised by this device, whether learned, set in the policy, or set locally.\n\nFor more information about App Connectors, refer to\nhttps://tailscale.com/kb/1281/app-connectors",
+      "Usage": "tailscale appc-routes",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "all",
+          "Usage": "print learned domains and routes and extra policy configured routes.",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "print learned domains and routes and extra policy configured routes.",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "map",
+          "Usage": "print the map of learned domains: [routes].",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "print the map of learned domains: [routes].",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "n",
+          "Usage": "print the total number of routes this node advertises.",
+          "Default": "false",
+          "Placeholder": "",
+          "Help": "print the total number of routes this node advertises.",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale wait",
+      "Short": "Wait for Tailscale interface/IPs to be ready for binding",
+      "Long": "Wait for Tailscale resources to be available. As of 2026-01-02, the only\nresource that's available to wait for by is the Tailscale interface and its\nIPs.\n\nWith no arguments, this command will block until tailscaled is up, its backend is running,\nand the Tailscale interface is up and has a Tailscale IP address assigned to it.\n\nIf running in userspace-networking mode, this command only waits for tailscaled and\nthe Running state, as no physical network interface exists.\n\nA future version of this command may support waiting for other types of resources.\n\nThe command returns exit code 0 on success, and non-zero on failure or timeout.\n\nTo wait on a specific type of IP address, use 'tailscale ip' in combination with\nthe 'tailscale wait' command. For example, to wait for an IPv4 address:\n\n    tailscale wait && tailscale ip --assert=<specific-IP-address>\n\nLinux systemd users can wait for the \"tailscale-online.target\" target, which runs\nthis command.\n\nMore generally, a service that wants to bind to (listen on) a Tailscale interface or IP address\ncan run it like 'tailscale wait && /path/to/service [...]' to ensure that Tailscale is ready\nbefore the program starts.",
+      "Usage": "tailscale wait",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "timeout",
+          "Usage": "how long to wait before giving up (0 means wait indefinitely)",
+          "Default": "0s",
+          "Placeholder": "value",
+          "Help": "how long to wait before giving up (0 means wait indefinitely)",
+          "Type": "time.Duration",
+          "Bool": false
+        }
+      ]
+    },
+    {
+      "Path": "tailscale completion",
+      "Short": "Shell tab-completion scripts",
+      "Long": "To load completions:\n\nBash:\n\n\t$ source <(tailscale completion bash)\n\n\t# To load completions for each session, execute once:\n\t# Linux:\n\t$ tailscale completion bash > /etc/bash_completion.d/tailscale\n\t# macOS:\n\t$ tailscale completion bash > $(brew --prefix)/etc/bash_completion.d/tailscale\n\nZsh:\n\n\t# If shell completion is not already enabled in your environment,\n\t# you will need to enable it.  You can execute the following once:\n\n\t$ echo \"autoload -U compinit; compinit\" >> ~/.zshrc\n\n\t# To load completions for each session, execute once:\n\t$ tailscale completion zsh > \"${fpath[1]}/_tailscale\"\n\n\t# You will need to start a new shell for this setup to take effect.\n\nfish:\n\n\t$ tailscale completion fish | source\n\n\t# To load completions for each session, execute once:\n\t$ tailscale completion fish > ~/.config/fish/completions/tailscale.fish\n\nPowerShell:\n\n\tPS> tailscale completion powershell | Out-String | Invoke-Expression\n\n\t# To load completions for every new session, run:\n\tPS> tailscale completion powershell > tailscale.ps1\n\t# and source this file from your PowerShell profile.\n\nThe shell scripts and this help message have been adapted from the\nCobra project (https://cobra.dev, https://github.com/spf13/cobra)\nunder the Apache-2.0 license. Thank you for making these available.\n",
+      "Usage": "tailscale completion <shell> [--flags] [--descs]",
+      "Exec": true,
+      "Defaults": false,
+      "Flags": null
+    },
+    {
+      "Path": "tailscale completion bash",
+      "Short": "Generate bash shell completion script",
+      "Long": "",
+      "Usage": ". <( tailscale completion bash )",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "descs",
+          "Usage": "Include flag, subcommand, and other descriptions in completions",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Include flag, subcommand, and other descriptions in completions",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "flags",
+          "Usage": "Suggest flag completions with subcommands",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Suggest flag completions with subcommands",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale completion zsh",
+      "Short": "Generate zsh shell completion script",
+      "Long": "",
+      "Usage": ". <( tailscale completion zsh )",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "descs",
+          "Usage": "Include flag, subcommand, and other descriptions in completions",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Include flag, subcommand, and other descriptions in completions",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "flags",
+          "Usage": "Suggest flag completions with subcommands",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Suggest flag completions with subcommands",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale completion fish",
+      "Short": "Generate fish shell completion script",
+      "Long": "",
+      "Usage": "tailscale completion fish | source",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "descs",
+          "Usage": "Include flag, subcommand, and other descriptions in completions",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Include flag, subcommand, and other descriptions in completions",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "flags",
+          "Usage": "Suggest flag completions with subcommands",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Suggest flag completions with subcommands",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale completion powershell",
+      "Short": "Generate powershell completion script",
+      "Long": "",
+      "Usage": "tailscale completion powershell | Out-String | Invoke-Expression",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "descs",
+          "Usage": "Include flag, subcommand, and other descriptions in completions",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Include flag, subcommand, and other descriptions in completions",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "flags",
+          "Usage": "Suggest flag completions with subcommands",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Suggest flag completions with subcommands",
+          "Type": "bool",
+          "Bool": true
+        }
+      ]
+    },
+    {
+      "Path": "tailscale completion __complete",
+      "Short": "Tab-completion suggestions for interactive shells",
+      "Long": "HIDDEN: ",
+      "Usage": "tailscale completion __complete -- <args to complete...>",
+      "Exec": true,
+      "Defaults": true,
+      "Flags": [
+        {
+          "Name": "descs",
+          "Usage": "Include flag, subcommand, and other descriptions in completions",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Include flag, subcommand, and other descriptions in completions",
+          "Type": "bool",
+          "Bool": true
+        },
+        {
+          "Name": "flags",
+          "Usage": "Suggest flag completions with subcommands",
+          "Default": "true",
+          "Placeholder": "",
+          "Help": "Suggest flag completions with subcommands",
+          "Type": "bool",
+          "Bool": true
+        }
+      ],
+      "FlagSetName": "completion"
+    }
+  ],
+  "appCapRunes": "KgAHAQEAAwEBAgEWAR4ByQMECw4EBwABAIEBBAEBAgMBAAYAAQIBAAETAVIBigEIpQEBJQIABihHGgQDLSoVCQQBAWIBAA8BBw4CABAAAR0dWAsADioJAQQABRUEAAkAAwAXGAcKBRcBBhApOjUDABIABwkECQEPBAcCAQIVAQYBAAMDAwAQAA0BAQIECwIFAgAIBQQBAhUBBgEBAQEBAR8DAQAHCQICEAgBAgEVAQYBAQEEAwASAA8BBAkJAAsHAgECFQEGAQEBBAMAHgEBAgQJAQYLAAEFAwIBAwMBAQABAQMBAwIDCxYAFQwSBwECARYBDwMAGgIBAQIBBAkIBgEABAcBAgEWAQkBBAMAHgIBAQQJAQERCAECASgCABAABQIBCQQSAQUFEQMXAQgBAAIGHwkRLwEBDAYJCScBAQABBAEXAQABCQEBCQACBAEACQkCAyAAHxMMBwEjGwRzKhQKBgUEAwMAAwEHAgQMDAABCQYlAQAFAAIqAcwCAQMCBgEAAQMCKAEDAiABAwIGAQABAwIOATgBAwJCDhMDDxBVAgUD6wQCEAEZBUoDCgcRDRIOEQ4MAQIPMyMABAADCQYJFgkGWAcEAiEBAAVFCh4nJwIECysEGQYKJRYJNCsJBgkNAF0uEQcDCSkdDTcaIxwJAzACCgUqAgIpAwEFAQEDAAW/AUCVAgIFAiUCBQIHAQABAAEAAR4CNAEGAQADAgEGAwMCBQQMBQIBBnMBAgUFCgYMZQAEAAIJAQADBAYAAQABAAEDAQoCAwUEBAABOdYFO04V9gQd7AjkAQYDAwEJAAIlAQAFAAI3BwAQFgkGAQYBBgEGAQYBBgEGAQZQANUDAhkIBwQCBARVBgIBWQEDBSoBXQMDCh8wDyAJHgcBDiAJJw7AAr8zQIytAUMtAowCAxsULhAeAk8nCAJmAlEUEAECAQMBFg0FCjMOMRwJGAUDAAEBASUKFhkcBy4cCgYEARgBKBcCAQcECQYWAwADMQEAAwECBAIAAQAYAgIKBwIMBQIFAgUJBgEGASoBDQZyDQkGo1cMFgQwhELtAgJpJgYMBAUAAQkBDAEEAQABAQEBAWsh6gISPwI1KAt0BAGGARMJBxkGGQtYAwUCBQIFAgIjCwEZARIBAQEOAg0iegwsDDgRAfQBHAMwEBoEIwkdBSUKHQIjBAcBBCqdAQIJBiMEIwQnCDMMCgEOAQYBAQEKAQ4BBgEBAzMMtgIJFQoHGAUBKQEIRQUCAAErAQEDAAIWAh4CJQgIMBIBAQUgBBkGGSY3BBMCLg8DAQIBHAoIFx4BHyAHARsGBBA1ChUCGgUZFwZQSDcyDTIHKQwJBiUJFtoBHgEpBgEQBTgnCBULAxsRLhsUFgw0Gh0BAQIADSwgGAcJCSMPCQQAAgAIIgMADC8OAwsKAQAEEwsRARgTAT8GAQABAwEOAQkHLhEJCwcCAQIVAQYBAQEEAwASAAwEHgkBAAIAASUBABkAAQAsNBIDBQkFAh4vFAEBAAgJpgEuKQMkLxQACwkmKg0ABwkGExwaFQsEBrkBK3RSDAcCAAIHAQEBFw8AAQAOCUYHAiYQAAEAHAAKJwcAFQALLRMAEkjHASAPCQYIASQRAA8cBR1wBgEBASUVAAkJBgUBAQEfDgAHCQYrBAn2ARIPAAEMASEcCVYADxQrmQdmbhHDAcwUYA+vCBEFGZofBcYEuTUdEgnGDbgEBx4BCQZOAQkGHRIvEAMMCQEGARQFErADLAMJxgFWCRgCGCxKBQBCDEABAQAOBAnVOSkfYXL9QwMBBgEBAaICDwAdAgIADgMIiwOEEmoFDAMIBwnWIAnGCxMME2wYhwFUAUYBAQIAAgECAwELAQABBgFAAQMCBwEGARsBAwEEAQADBgHTAgIYARgBHgEYAR4BGAEeARgBHgEYAQcCMYAOHgYFhQI9kgEsCgYCCQQAwQIdEisECdYDGwQJ1gEdAgrFAR4BAgEBAQYCBAkB4AEGAQMBAQEOAcQBAggwQwcABAmXBjoBAgEDTCwBDsIBAwEaAQEBAAIAAQkBAwEAAQAGAAQAAQABAAECAQEBAAIAAQABAAEAAQABAQEAAgMBBgEDAQMBAAEJARAFAgEEARDEBAzjFQmGCN/NAiCdIgKNLQKwOg/tBKITnQTiC8omBalC",
+  "scripts": {
+    "bash": "# Copyright 2013-2023 The Cobra Authors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# bash completion V2 for tailscale                            -*- shell-script -*-\n\n__tailscale_debug()\n{\nif [[ -n ${BASH_COMP_DEBUG_FILE-} ]]; then\necho \"$*\" >> \"${BASH_COMP_DEBUG_FILE}\"\nfi\n}\n\n# Macs have bash3 for which the bash-completion package doesn't include\n# _init_completion. This is a minimal version of that function.\n__tailscale_init_completion()\n{\nCOMPREPLY=()\n_get_comp_words_by_ref \"$@\" cur prev words cword\n}\n\n# This function calls the tailscale program to obtain the completion\n# results and the directive.  It fills the 'out' and 'directive' vars.\n__tailscale_get_completion_results() {\nlocal requestComp lastParam lastChar args\n\n# Prepare the command to request completions for the program.\n# Calling ${words[0]} instead of directly tailscale allows handling aliases\nargs=(\"${words[@]:1}\")\nrequestComp=\"${words[0]} completion __complete --descs=true --flags=true -- ${args[*]}\"\n\nlastParam=${words[$((${#words[@]}-1))]}\nlastChar=${lastParam:$((${#lastParam}-1)):1}\n__tailscale_debug \"lastParam ${lastParam}, lastChar ${lastChar}\"\n\nif [[ -z ${cur} && ${lastChar} != = ]]; then\n# If the last parameter is complete (there is a space following it)\n# We add an extra empty parameter so we can indicate this to the go method.\n__tailscale_debug \"Adding extra empty parameter\"\nrequestComp=\"${requestComp} ''\"\nfi\n\n# When completing a flag with an = (e.g., tailscale -n=<TAB>)\n# bash focuses on the part after the =, so we need to remove\n# the flag part from $cur\nif [[ ${cur} == -*=* ]]; then\ncur=\"${cur#*=}\"\nfi\n\n__tailscale_debug \"Calling ${requestComp}\"\n# Use eval to handle any environment variables and such\nout=$(eval \"${requestComp}\" 2>/dev/null)\n\n# Extract the directive integer at the very end of the output following a colon (:)\ndirective=${out##*:}\n# Remove the directive\nout=${out%:*}\nif [[ ${directive} == \"${out}\" ]]; then\n# There is not directive specified\ndirective=0\nfi\n__tailscale_debug \"The completion directive is: ${directive}\"\n__tailscale_debug \"The completions are: ${out}\"\n}\n\n__tailscale_process_completion_results() {\nlocal shellCompDirectiveError=1\nlocal shellCompDirectiveNoSpace=2\nlocal shellCompDirectiveNoFileComp=4\nlocal shellCompDirectiveFilterFileExt=8\nlocal shellCompDirectiveFilterDirs=16\nlocal shellCompDirectiveKeepOrder=32\n\nif (((directive & shellCompDirectiveError) != 0)); then\n# Error code.  No completion.\n__tailscale_debug \"Received error from custom completion go code\"\nreturn\nelse\nif (((directive & shellCompDirectiveNoSpace) != 0)); then\n\tif [[ $(type -t compopt) == builtin ]]; then\n\t\t__tailscale_debug \"Activating no space\"\n\t\tcompopt -o nospace\n\telse\n\t\t__tailscale_debug \"No space directive not supported in this version of bash\"\n\tfi\nfi\nif (((directive & shellCompDirectiveKeepOrder) != 0)); then\n\tif [[ $(type -t compopt) == builtin ]]; then\n\t\t# no sort isn't supported for bash less than < 4.4\n\t\tif [[ ${BASH_VERSINFO[0]} -lt 4 || ( ${BASH_VERSINFO[0]} -eq 4 && ${BASH_VERSINFO[1]} -lt 4 ) ]]; then\n\t\t\t__tailscale_debug \"No sort directive not supported in this version of bash\"\n\t\telse\n\t\t\t__tailscale_debug \"Activating keep order\"\n\t\t\tcompopt -o nosort\n\t\tfi\n\telse\n\t\t__tailscale_debug \"No sort directive not supported in this version of bash\"\n\tfi\nfi\nif (((directive & shellCompDirectiveNoFileComp) != 0)); then\n\tif [[ $(type -t compopt) == builtin ]]; then\n\t\t__tailscale_debug \"Activating no file completion\"\n\t\tcompopt +o default\n\telse\n\t\t__tailscale_debug \"No file completion directive not supported in this version of bash\"\n\tfi\nfi\nfi\n\n# Separate activeHelp from normal completions\nlocal completions=()\nwhile IFS='' read -r comp; do\n\tcompletions+=(\"$comp\")\ndone <<<\"${out}\"\n\nif (((directive & shellCompDirectiveFilterFileExt) != 0)); then\n# File extension filtering\nlocal fullFilter filter filteringCmd\n\n# Do not use quotes around the $completions variable or else newline\n# characters will be kept.\nfor filter in ${completions[*]}; do\n\tfullFilter+=\"$filter|\"\ndone\n\nfilteringCmd=\"_filedir $fullFilter\"\n__tailscale_debug \"File filtering command: $filteringCmd\"\n$filteringCmd\nelif (((directive & shellCompDirectiveFilterDirs) != 0)); then\n# File completion for directories only\n\nlocal subdir\nsubdir=${completions[0]}\nif [[ -n $subdir ]]; then\n\t__tailscale_debug \"Listing directories in $subdir\"\n\tpushd \"$subdir\" >/dev/null 2>&1 && _filedir -d && popd >/dev/null 2>&1 || return\nelse\n\t__tailscale_debug \"Listing directories in .\"\n\t_filedir -d\nfi\nelse\n__tailscale_handle_completion_types\nfi\n\n__tailscale_handle_special_char \"$cur\" :\n__tailscale_handle_special_char \"$cur\" =\n\n# Print the activeHelp statements before we finish\nif ((${#activeHelp[*]} != 0)); then\nprintf \"\\n\";\nprintf \"%s\\n\" \"${activeHelp[@]}\"\nprintf \"\\n\"\n\n# The prompt format is only available from bash 4.4.\n# We test if it is available before using it.\nif (x=${PS1@P}) 2> /dev/null; then\n\tprintf \"%s\" \"${PS1@P}${COMP_LINE[@]}\"\nelse\n\t# Can't print the prompt.  Just print the\n\t# text the user had typed, it is workable enough.\n\tprintf \"%s\" \"${COMP_LINE[@]}\"\nfi\nfi\n}\n\n__tailscale_handle_completion_types() {\n__tailscale_debug \"__tailscale_handle_completion_types: COMP_TYPE is $COMP_TYPE\"\n\ncase $COMP_TYPE in\n37|42)\n# Type: menu-complete/menu-complete-backward and insert-completions\n# If the user requested inserting one completion at a time, or all\n# completions at once on the command-line we must remove the descriptions.\n# https://github.com/spf13/cobra/issues/1508\nlocal tab=$'\\t' comp\nwhile IFS='' read -r comp; do\n\t[[ -z $comp ]] && continue\n\t# Strip any description\n\tcomp=${comp%%$tab*}\n\t# Only consider the completions that match\n\tif [[ $comp == \"$cur\"* ]]; then\n\t\tCOMPREPLY+=(\"$comp\")\n\tfi\ndone < <(printf \"%s\\n\" \"${completions[@]}\")\n;;\n\n*)\n# Type: complete (normal completion)\n__tailscale_handle_standard_completion_case\n;;\nesac\n}\n\n__tailscale_handle_standard_completion_case() {\nlocal tab=$'\\t' comp\n\n# Short circuit to optimize if we don't have descriptions\nif [[ \"${completions[*]}\" != *$tab* ]]; then\nIFS=$'\\n' read -ra COMPREPLY -d '' < <(compgen -W \"${completions[*]}\" -- \"$cur\")\nreturn 0\nfi\n\nlocal longest=0\nlocal compline\n# Look for the longest completion so that we can format things nicely\nwhile IFS='' read -r compline; do\n[[ -z $compline ]] && continue\n# Strip any description before checking the length\ncomp=${compline%%$tab*}\n# Only consider the completions that match\n[[ $comp == \"$cur\"* ]] || continue\nCOMPREPLY+=(\"$compline\")\nif ((${#comp}>longest)); then\n\tlongest=${#comp}\nfi\ndone < <(printf \"%s\\n\" \"${completions[@]}\")\n\n# If there is a single completion left, remove the description text\nif ((${#COMPREPLY[*]} == 1)); then\n__tailscale_debug \"COMPREPLY[0]: ${COMPREPLY[0]}\"\ncomp=\"${COMPREPLY[0]%%$tab*}\"\n__tailscale_debug \"Removed description from single completion, which is now: ${comp}\"\nCOMPREPLY[0]=$comp\nelse # Format the descriptions\n__tailscale_format_comp_descriptions $longest\nfi\n}\n\n__tailscale_handle_special_char()\n{\nlocal comp=\"$1\"\nlocal char=$2\nif [[ \"$comp\" == *${char}* && \"$COMP_WORDBREAKS\" == *${char}* ]]; then\nlocal word=${comp%\"${comp##*${char}}\"}\nlocal idx=${#COMPREPLY[*]}\nwhile ((--idx >= 0)); do\n\tCOMPREPLY[idx]=${COMPREPLY[idx]#\"$word\"}\ndone\nfi\n}\n\n__tailscale_format_comp_descriptions()\n{\nlocal tab=$'\\t'\nlocal comp desc maxdesclength\nlocal longest=$1\n\nlocal i ci\nfor ci in ${!COMPREPLY[*]}; do\ncomp=${COMPREPLY[ci]}\n# Properly format the description string which follows a tab character if there is one\nif [[ \"$comp\" == *$tab* ]]; then\n\t__tailscale_debug \"Original comp: $comp\"\n\tdesc=${comp#*$tab}\n\tcomp=${comp%%$tab*}\n\n\t# $COLUMNS stores the current shell width.\n\t# Remove an extra 4 because we add 2 spaces and 2 parentheses.\n\tmaxdesclength=$(( COLUMNS - longest - 4 ))\n\n\t# Make sure we can fit a description of at least 8 characters\n\t# if we are to align the descriptions.\n\tif ((maxdesclength > 8)); then\n\t\t# Add the proper number of spaces to align the descriptions\n\t\tfor ((i = ${#comp} ; i < longest ; i++)); do\n\t\t\tcomp+=\" \"\n\t\tdone\n\telse\n\t\t# Don't pad the descriptions so we can fit more text after the completion\n\t\tmaxdesclength=$(( COLUMNS - ${#comp} - 4 ))\n\tfi\n\n\t# If there is enough space for any description text,\n\t# truncate the descriptions that are too long for the shell width\n\tif ((maxdesclength > 0)); then\n\t\tif ((${#desc} > maxdesclength)); then\n\t\t\tdesc=${desc:0:$(( maxdesclength - 1 ))}\n\t\t\tdesc+=\"\u2026\"\n\t\tfi\n\t\tcomp+=\"  ($desc)\"\n\tfi\n\tCOMPREPLY[ci]=$comp\n\t__tailscale_debug \"Final comp: $comp\"\nfi\ndone\n}\n\n__start_tailscale()\n{\nlocal cur prev words cword split\n\nCOMPREPLY=()\n\n# Call _init_completion from the bash-completion package\n# to prepare the arguments properly\nif declare -F _init_completion >/dev/null 2>&1; then\n_init_completion -n =: || return\nelse\n__tailscale_init_completion -n =: || return\nfi\n\n__tailscale_debug\n__tailscale_debug \"========= starting completion logic ==========\"\n__tailscale_debug \"cur is ${cur}, words[*] is ${words[*]}, #words[@] is ${#words[@]}, cword is $cword\"\n\n# The user could have moved the cursor backwards on the command-line.\n# We need to trigger completion from the $cword location, so we need\n# to truncate the command-line ($words) up to the $cword location.\nwords=(\"${words[@]:0:$cword+1}\")\n__tailscale_debug \"Truncated words[*]: ${words[*]},\"\n\nlocal out directive\n__tailscale_get_completion_results\n__tailscale_process_completion_results\n}\n\nif [[ $(type -t compopt) = \"builtin\" ]]; then\ncomplete -o default -F __start_tailscale tailscale\nelse\ncomplete -o default -o nospace -F __start_tailscale tailscale\nfi\n\n# ex: ts=4 sw=4 et filetype=sh\n",
+    "zsh": "#compdef tailscale\ncompdef _tailscale tailscale\n\n# Copyright 2013-2023 The Cobra Authors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# zsh completion for tailscale                            -*- shell-script -*-\n\n__tailscale_debug()\n{\n    local file=\"$BASH_COMP_DEBUG_FILE\"\n    if [[ -n ${file} ]]; then\n        echo \"$*\" >> \"${file}\"\n    fi\n}\n\n_tailscale()\n{\n    local shellCompDirectiveError=1\n    local shellCompDirectiveNoSpace=2\n    local shellCompDirectiveNoFileComp=4\n    local shellCompDirectiveFilterFileExt=8\n    local shellCompDirectiveFilterDirs=16\n    local shellCompDirectiveKeepOrder=32\n\n    local lastParam lastChar flagPrefix requestComp out directive comp lastComp noSpace keepOrder\n    local -a completions\n\n    __tailscale_debug \"\\n========= starting completion logic ==========\"\n    __tailscale_debug \"CURRENT: ${CURRENT}, words[*]: ${words[*]}\"\n\n    # The user could have moved the cursor backwards on the command-line.\n    # We need to trigger completion from the $CURRENT location, so we need\n    # to truncate the command-line ($words) up to the $CURRENT location.\n    # (We cannot use $CURSOR as its value does not work when a command is an alias.)\n    words=(\"${=words[1,CURRENT]}\")\n    __tailscale_debug \"Truncated words[*]: ${words[*]},\"\n\n    lastParam=${words[-1]}\n    lastChar=${lastParam[-1]}\n    __tailscale_debug \"lastParam: ${lastParam}, lastChar: ${lastChar}\"\n\n    # For zsh, when completing a flag with an = (e.g., tailscale -n=<TAB>)\n    # completions must be prefixed with the flag\n    setopt local_options BASH_REMATCH\n    if [[ \"${lastParam}\" =~ '-.*=' ]]; then\n        # We are dealing with a flag with an =\n        flagPrefix=\"-P ${BASH_REMATCH}\"\n    fi\n\n    # Prepare the command to obtain completions\n    requestComp=\"${words[1]} completion __complete --descs=true --flags=true -- ${words[2,-1]}\"\n    if [ \"${lastChar}\" = \"\" ]; then\n        # If the last parameter is complete (there is a space following it)\n        # We add an extra empty parameter so we can indicate this to the go completion code.\n        __tailscale_debug \"Adding extra empty parameter\"\n        requestComp=\"${requestComp} \\\"\\\"\"\n    fi\n\n    __tailscale_debug \"About to call: eval ${requestComp}\"\n\n    # Use eval to handle any environment variables and such\n    out=$(eval ${requestComp} 2>/dev/null)\n    __tailscale_debug \"completion output: ${out}\"\n\n    # Extract the directive integer following a : from the last line\n    local lastLine\n    while IFS='\\n' read -r line; do\n        lastLine=${line}\n    done < <(printf \"%s\\n\" \"${out[@]}\")\n    __tailscale_debug \"last line: ${lastLine}\"\n\n    if [ \"${lastLine[1]}\" = : ]; then\n        directive=${lastLine[2,-1]}\n        # Remove the directive including the : and the newline\n        local suffix\n        (( suffix=${#lastLine}+2))\n        out=${out[1,-$suffix]}\n    else\n        # There is no directive specified.  Leave $out as is.\n        __tailscale_debug \"No directive found.  Setting do default\"\n        directive=0\n    fi\n\n    __tailscale_debug \"directive: ${directive}\"\n    __tailscale_debug \"completions: ${out}\"\n    __tailscale_debug \"flagPrefix: ${flagPrefix}\"\n\n    if [ $((directive & shellCompDirectiveError)) -ne 0 ]; then\n        __tailscale_debug \"Completion received error. Ignoring completions.\"\n        return\n    fi\n\n    while IFS='\\n' read -r comp; do\n        if [ -n \"$comp\" ]; then\n            # If requested, completions are returned with a description.\n            # The description is preceded by a TAB character.\n            # For zsh's _describe, we need to use a : instead of a TAB.\n            # We first need to escape any : as part of the completion itself.\n            comp=${comp//:/\\\\:}\n\n            local tab=\"$(printf '\\t')\"\n            comp=${comp//$tab/:}\n\n            __tailscale_debug \"Adding completion: ${comp}\"\n            completions+=${comp}\n            lastComp=$comp\n        fi\n    done < <(printf \"%s\\n\" \"${out[@]}\")\n\n    if [ $((directive & shellCompDirectiveNoSpace)) -ne 0 ]; then\n        __tailscale_debug \"Activating nospace.\"\n        noSpace=\"-S ''\"\n    fi\n\n    if [ $((directive & shellCompDirectiveKeepOrder)) -ne 0 ]; then\n        __tailscale_debug \"Activating keep order.\"\n        keepOrder=\"-V\"\n    fi\n\n    if [ $((directive & shellCompDirectiveFilterFileExt)) -ne 0 ]; then\n        # File extension filtering\n        local filteringCmd\n        filteringCmd='_files'\n        for filter in ${completions[@]}; do\n            if [ ${filter[1]} != '*' ]; then\n                # zsh requires a glob pattern to do file filtering\n                filter=\"\\*.$filter\"\n            fi\n            filteringCmd+=\" -g $filter\"\n        done\n        filteringCmd+=\" ${flagPrefix}\"\n\n        __tailscale_debug \"File filtering command: $filteringCmd\"\n        _arguments '*:filename:'\"$filteringCmd\"\n    elif [ $((directive & shellCompDirectiveFilterDirs)) -ne 0 ]; then\n        # File completion for directories only\n        local subdir\n        subdir=\"${completions[1]}\"\n        if [ -n \"$subdir\" ]; then\n            __tailscale_debug \"Listing directories in $subdir\"\n            pushd \"${subdir}\" >/dev/null 2>&1\n        else\n            __tailscale_debug \"Listing directories in .\"\n        fi\n\n        local result\n        _arguments '*:dirname:_files -/'\" ${flagPrefix}\"\n        result=$?\n        if [ -n \"$subdir\" ]; then\n            popd >/dev/null 2>&1\n        fi\n        return $result\n    else\n        __tailscale_debug \"Calling _describe\"\n        if eval _describe $keepOrder \"completions\" completions $flagPrefix $noSpace; then\n            __tailscale_debug \"_describe found some completions\"\n\n            # Return the success of having called _describe\n            return 0\n        else\n            __tailscale_debug \"_describe did not find completions.\"\n            __tailscale_debug \"Checking if we should do file completion.\"\n            if [ $((directive & shellCompDirectiveNoFileComp)) -ne 0 ]; then\n                __tailscale_debug \"deactivating file completion\"\n\n                # We must return an error code here to let zsh know that there were no\n                # completions found by _describe; this is what will trigger other\n                # matching algorithms to attempt to find completions.\n                # For example zsh can match letters in the middle of words.\n                return 1\n            else\n                # Perform file completion\n                __tailscale_debug \"Activating file completion\"\n\n                # We must return the result of this command, so it must be the\n                # last command, or else we must store its result to return it.\n                _arguments '*:filename:_files'\" ${flagPrefix}\"\n            fi\n        fi\n    fi\n}\n\n# don't run the completion function when being source-ed or eval-ed\nif [ \"$funcstack[1]\" = \"_tailscale\" ]; then\n    _tailscale\nfi\n",
+    "fish": "# Copyright 2013-2023 The Cobra Authors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# fish completion for tailscale                            -*- shell-script -*-\n\nfunction __tailscale_debug\n    set -l file \"$BASH_COMP_DEBUG_FILE\"\n    if test -n \"$file\"\n        echo \"$argv\" >> $file\n    end\nend\n\nfunction __tailscale_perform_completion\n    __tailscale_debug \"Starting __tailscale_perform_completion\"\n\n    # Extract all args except the last one\n    set -l args (commandline -opc)\n    # Extract the last arg and escape it in case it is a space\n    set -l lastArg (string escape -- (commandline -ct))\n\n    __tailscale_debug \"args: $args\"\n    __tailscale_debug \"last arg: $lastArg\"\n\n    set -l requestComp \"$args[1] completion __complete --descs=true --flags=true -- $args[2..-1] $lastArg\"\n\n    __tailscale_debug \"Calling $requestComp\"\n    set -l results (eval $requestComp 2> /dev/null)\n\n    # Some programs may output extra empty lines after the directive.\n    # Let's ignore them or else it will break completion.\n    # Ref: https://github.com/spf13/cobra/issues/1279\n    for line in $results[-1..1]\n        if test (string trim -- $line) = \"\"\n            # Found an empty line, remove it\n            set results $results[1..-2]\n        else\n            # Found non-empty line, we have our proper output\n            break\n        end\n    end\n\n    set -l comps $results[1..-2]\n    set -l directiveLine $results[-1]\n\n    # For Fish, when completing a flag with an = (e.g., <program> -n=<TAB>)\n    # completions must be prefixed with the flag\n    set -l flagPrefix (string match -r -- '-.*=' \"$lastArg\")\n\n    __tailscale_debug \"Comps: $comps\"\n    __tailscale_debug \"DirectiveLine: $directiveLine\"\n    __tailscale_debug \"flagPrefix: $flagPrefix\"\n\n    for comp in $comps\n        printf \"%s%s\\n\" \"$flagPrefix\" \"$comp\"\n    end\n\n    printf \"%s\\n\" \"$directiveLine\"\nend\n\n# this function limits calls to __tailscale_perform_completion, by caching the result behind $__tailscale_perform_completion_once_result\nfunction __tailscale_perform_completion_once\n    __tailscale_debug \"Starting __tailscale_perform_completion_once\"\n\n    if test -n \"$__tailscale_perform_completion_once_result\"\n        __tailscale_debug \"Seems like a valid result already exists, skipping __tailscale_perform_completion\"\n        return 0\n    end\n\n    set --global __tailscale_perform_completion_once_result (__tailscale_perform_completion)\n    if test -z \"$__tailscale_perform_completion_once_result\"\n        __tailscale_debug \"No completions, probably due to a failure\"\n        return 1\n    end\n\n    __tailscale_debug \"Performed completions and set __tailscale_perform_completion_once_result\"\n    return 0\nend\n\n# this function is used to clear the $__tailscale_perform_completion_once_result variable after completions are run\nfunction __tailscale_clear_perform_completion_once_result\n    __tailscale_debug \"\"\n    __tailscale_debug \"========= clearing previously set __tailscale_perform_completion_once_result variable ==========\"\n    set --erase __tailscale_perform_completion_once_result\n    __tailscale_debug \"Successfully erased the variable __tailscale_perform_completion_once_result\"\nend\n\nfunction __tailscale_requires_order_preservation\n    __tailscale_debug \"\"\n    __tailscale_debug \"========= checking if order preservation is required ==========\"\n\n    __tailscale_perform_completion_once\n    if test -z \"$__tailscale_perform_completion_once_result\"\n        __tailscale_debug \"Error determining if order preservation is required\"\n        return 1\n    end\n\n    set -l directive (string sub --start 2 $__tailscale_perform_completion_once_result[-1])\n    __tailscale_debug \"Directive is: $directive\"\n\n    set -l shellCompDirectiveKeepOrder 32\n    set -l keeporder (math (math --scale 0 $directive / $shellCompDirectiveKeepOrder) % 2)\n    __tailscale_debug \"Keeporder is: $keeporder\"\n\n    if test $keeporder -ne 0\n        __tailscale_debug \"This does require order preservation\"\n        return 0\n    end\n\n    __tailscale_debug \"This doesn't require order preservation\"\n    return 1\nend\n\n\n# This function does two things:\n# - Obtain the completions and store them in the global __tailscale_comp_results\n# - Return false if file completion should be performed\nfunction __tailscale_prepare_completions\n    __tailscale_debug \"\"\n    __tailscale_debug \"========= starting completion logic ==========\"\n\n    # Start fresh\n    set --erase __tailscale_comp_results\n\n    __tailscale_perform_completion_once\n    __tailscale_debug \"Completion results: $__tailscale_perform_completion_once_result\"\n\n    if test -z \"$__tailscale_perform_completion_once_result\"\n        __tailscale_debug \"No completion, probably due to a failure\"\n        # Might as well do file completion, in case it helps\n        return 1\n    end\n\n    set -l directive (string sub --start 2 $__tailscale_perform_completion_once_result[-1])\n    set --global __tailscale_comp_results $__tailscale_perform_completion_once_result[1..-2]\n\n    __tailscale_debug \"Completions are: $__tailscale_comp_results\"\n    __tailscale_debug \"Directive is: $directive\"\n\n    set -l shellCompDirectiveError 1\n    set -l shellCompDirectiveNoSpace 2\n    set -l shellCompDirectiveNoFileComp 4\n    set -l shellCompDirectiveFilterFileExt 8\n    set -l shellCompDirectiveFilterDirs 16\n\n    if test -z \"$directive\"\n        set directive 0\n    end\n\n    set -l compErr (math (math --scale 0 $directive / $shellCompDirectiveError) % 2)\n    if test $compErr -eq 1\n        __tailscale_debug \"Received error directive: aborting.\"\n        # Might as well do file completion, in case it helps\n        return 1\n    end\n\n    set -l filefilter (math (math --scale 0 $directive / $shellCompDirectiveFilterFileExt) % 2)\n    set -l dirfilter (math (math --scale 0 $directive / $shellCompDirectiveFilterDirs) % 2)\n    if test $filefilter -eq 1; or test $dirfilter -eq 1\n        __tailscale_debug \"File extension filtering or directory filtering not supported\"\n        # Do full file completion instead\n        return 1\n    end\n\n    set -l nospace (math (math --scale 0 $directive / $shellCompDirectiveNoSpace) % 2)\n    set -l nofiles (math (math --scale 0 $directive / $shellCompDirectiveNoFileComp) % 2)\n\n    __tailscale_debug \"nospace: $nospace, nofiles: $nofiles\"\n\n    # If we want to prevent a space, or if file completion is NOT disabled,\n    # we need to count the number of valid completions.\n    # To do so, we will filter on prefix as the completions we have received\n    # may not already be filtered so as to allow fish to match on different\n    # criteria than the prefix.\n    if test $nospace -ne 0; or test $nofiles -eq 0\n        set -l prefix (commandline -t | string escape --style=regex)\n        __tailscale_debug \"prefix: $prefix\"\n\n        set -l completions (string match -r -- \"^$prefix.*\" $__tailscale_comp_results)\n        set --global __tailscale_comp_results $completions\n        __tailscale_debug \"Filtered completions are: $__tailscale_comp_results\"\n\n        # Important not to quote the variable for count to work\n        set -l numComps (count $__tailscale_comp_results)\n        __tailscale_debug \"numComps: $numComps\"\n\n        if test $numComps -eq 1; and test $nospace -ne 0\n            # We must first split on \\t to get rid of the descriptions to be\n            # able to check what the actual completion will be.\n            # We don't need descriptions anyway since there is only a single\n            # real completion which the shell will expand immediately.\n            set -l split (string split --max 1 \\t $__tailscale_comp_results[1])\n\n            # Fish won't add a space if the completion ends with any\n            # of the following characters: @=/:.,\n            set -l lastChar (string sub -s -1 -- $split)\n            if not string match -r -q \"[@=/:.,]\" -- \"$lastChar\"\n                # In other cases, to support the \"nospace\" directive we trick the shell\n                # by outputting an extra, longer completion.\n                __tailscale_debug \"Adding second completion to perform nospace directive\"\n                set --global __tailscale_comp_results $split[1] $split[1].\n                __tailscale_debug \"Completions are now: $__tailscale_comp_results\"\n            end\n        end\n\n        if test $numComps -eq 0; and test $nofiles -eq 0\n            # To be consistent with bash and zsh, we only trigger file\n            # completion when there are no other completions\n            __tailscale_debug \"Requesting file completion\"\n            return 1\n        end\n    end\n\n    return 0\nend\n\n# Since Fish completions are only loaded once the user triggers them, we trigger them ourselves\n# so we can properly delete any completions provided by another script.\n# Only do this if the program can be found, or else fish may print some errors; besides,\n# the existing completions will only be loaded if the program can be found.\nif type -q \"tailscale\"\n    # The space after the program name is essential to trigger completion for the program\n    # and not completion of the program name itself.\n    # Also, we use '> /dev/null 2>&1' since '&>' is not supported in older versions of fish.\n    complete --do-complete \"tailscale \" > /dev/null 2>&1\nend\n\n# Remove any pre-existing completions for the program since we will be handling all of them.\ncomplete -c tailscale -e\n\n# this will get called after the two calls below and clear the $__tailscale_perform_completion_once_result global\ncomplete -c tailscale -n '__tailscale_clear_perform_completion_once_result'\n# The call to __tailscale_prepare_completions will setup __tailscale_comp_results\n# which provides the program's completion choices.\n# If this doesn't require order preservation, we don't use the -k flag\ncomplete -c tailscale -n 'not __tailscale_requires_order_preservation && __tailscale_prepare_completions' -f -a '$__tailscale_comp_results'\n# otherwise we use the -k flag\ncomplete -k -c tailscale -n '__tailscale_requires_order_preservation && __tailscale_prepare_completions' -f -a '$__tailscale_comp_results'\n",
+    "powershell": "# Copyright 2013-2023 The Cobra Authors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# powershell completion for tailscale                            -*- shell-script -*-\n\nfunction __tailscale_debug {\n    if ($env:BASH_COMP_DEBUG_FILE) {\n        \"$args\" | Out-File -Append -FilePath \"$env:BASH_COMP_DEBUG_FILE\"\n    }\n}\n\nfilter __tailscale_escapeStringWithSpecialChars {\n    $_ -replace '\\s|#|@|\\$|;|,|''|\\{|\\}|\\(|\\)|\"|`|\\||<|>|&','`$&'\n}\n\n[scriptblock]${__tailscaleCompleterBlock} = {\n    param(\n            $WordToComplete,\n            $CommandAst,\n            $CursorPosition\n        )\n\n    # Get the current command line and convert into a string\n    $Command = $CommandAst.CommandElements\n    $Command = \"$Command\"\n\n    __tailscale_debug \"\"\n    __tailscale_debug \"========= starting completion logic ==========\"\n    __tailscale_debug \"WordToComplete: $WordToComplete Command: $Command CursorPosition: $CursorPosition\"\n\n    # The user could have moved the cursor backwards on the command-line.\n    # We need to trigger completion from the $CursorPosition location, so we need\n    # to truncate the command-line ($Command) up to the $CursorPosition location.\n    # Make sure the $Command is longer then the $CursorPosition before we truncate.\n    # This happens because the $Command does not include the last space.\n    if ($Command.Length -gt $CursorPosition) {\n        $Command=$Command.Substring(0,$CursorPosition)\n    }\n    __tailscale_debug \"Truncated command: $Command\"\n\n    $ShellCompDirectiveError=1\n    $ShellCompDirectiveNoSpace=2\n    $ShellCompDirectiveNoFileComp=4\n    $ShellCompDirectiveFilterFileExt=8\n    $ShellCompDirectiveFilterDirs=16\n    $ShellCompDirectiveKeepOrder=32\n\n    # Prepare the command to request completions for the program.\n    # Split the command at the first space to separate the program and arguments.\n    $Program,$Arguments = $Command.Split(\" \",2)\n\n    $RequestComp=\"$Program completion __complete --descs=true --flags=true -- $Arguments\"\n    __tailscale_debug \"RequestComp: $RequestComp\"\n\n    # we cannot use $WordToComplete because it\n    # has the wrong values if the cursor was moved\n    # so use the last argument\n    if ($WordToComplete -ne \"\" ) {\n        $WordToComplete = $Arguments.Split(\" \")[-1]\n    }\n    __tailscale_debug \"New WordToComplete: $WordToComplete\"\n\n\n    # Check for flag with equal sign\n    $IsEqualFlag = ($WordToComplete -Like \"--*=*\" )\n    if ( $IsEqualFlag ) {\n        __tailscale_debug \"Completing equal sign flag\"\n        # Remove the flag part\n        $Flag,$WordToComplete = $WordToComplete.Split(\"=\",2)\n    }\n\n    if ( $WordToComplete -eq \"\" -And ( -Not $IsEqualFlag )) {\n        # If the last parameter is complete (there is a space following it)\n        # We add an extra empty parameter so we can indicate this to the go method.\n        __tailscale_debug \"Adding extra empty parameter\"\n        # PowerShell 7.2+ changed the way how the arguments are passed to executables,\n        # so for pre-7.2 or when Legacy argument passing is enabled we need to use\n        # `\"`\" to pass an empty argument, a \"\" or '' does not work!!!\n        if ($PSVersionTable.PsVersion -lt [version]'7.2.0' -or\n            ($PSVersionTable.PsVersion -lt [version]'7.3.0' -and -not [ExperimentalFeature]::IsEnabled(\"PSNativeCommandArgumentPassing\")) -or\n            (($PSVersionTable.PsVersion -ge [version]'7.3.0' -or [ExperimentalFeature]::IsEnabled(\"PSNativeCommandArgumentPassing\")) -and\n              $PSNativeCommandArgumentPassing -eq 'Legacy')) {\n             $RequestComp=\"$RequestComp\" + ' `\"`\"'\n        } else {\n             $RequestComp=\"$RequestComp\" + ' \"\"'\n        }\n    }\n\n    __tailscale_debug \"Calling $RequestComp\"\n    # First disable ActiveHelp which is not supported for Powershell\n    ${env:%!s(BADINDEX)}=0\n\n    #call the command store the output in $out and redirect stderr and stdout to null\n    # $Out is an array contains each line per element\n    Invoke-Expression -OutVariable out \"$RequestComp\" 2>&1 | Out-Null\n\n    # get directive from last line\n    [int]$Directive = $Out[-1].TrimStart(':')\n    if ($Directive -eq \"\") {\n        # There is no directive specified\n        $Directive = 0\n    }\n    __tailscale_debug \"The completion directive is: $Directive\"\n\n    # remove directive (last element) from out\n    $Out = $Out | Where-Object { $_ -ne $Out[-1] }\n    __tailscale_debug \"The completions are: $Out\"\n\n    if (($Directive -band $ShellCompDirectiveError) -ne 0 ) {\n        # Error code.  No completion.\n        __tailscale_debug \"Received error from custom completion go code\"\n        return\n    }\n\n    $Longest = 0\n    [Array]$Values = $Out | ForEach-Object {\n        #Split the output in name and description\n        $Name, $Description = $_.Split(\"`t\",2)\n        __tailscale_debug \"Name: $Name Description: $Description\"\n\n        # Look for the longest completion so that we can format things nicely\n        if ($Longest -lt $Name.Length) {\n            $Longest = $Name.Length\n        }\n\n        # Set the description to a one space string if there is none set.\n        # This is needed because the CompletionResult does not accept an empty string as argument\n        if (-Not $Description) {\n            $Description = \" \"\n        }\n        @{Name=\"$Name\";Description=\"$Description\"}\n    }\n\n\n    $Space = \" \"\n    if (($Directive -band $ShellCompDirectiveNoSpace) -ne 0 ) {\n        # remove the space here\n        __tailscale_debug \"ShellCompDirectiveNoSpace is called\"\n        $Space = \"\"\n    }\n\n    if ((($Directive -band $ShellCompDirectiveFilterFileExt) -ne 0 ) -or\n       (($Directive -band $ShellCompDirectiveFilterDirs) -ne 0 ))  {\n        __tailscale_debug \"ShellCompDirectiveFilterFileExt ShellCompDirectiveFilterDirs are not supported\"\n\n        # return here to prevent the completion of the extensions\n        return\n    }\n\n    $Values = $Values | Where-Object {\n        # filter the result\n        $_.Name -like \"$WordToComplete*\"\n\n        # Join the flag back if we have an equal sign flag\n        if ( $IsEqualFlag ) {\n            __tailscale_debug \"Join the equal sign flag back to the completion value\"\n            $_.Name = $Flag + \"=\" + $_.Name\n        }\n    }\n\n    # we sort the values in ascending order by name if keep order isn't passed\n    if (($Directive -band $ShellCompDirectiveKeepOrder) -eq 0 ) {\n        $Values = $Values | Sort-Object -Property Name\n    }\n\n    if (($Directive -band $ShellCompDirectiveNoFileComp) -ne 0 ) {\n        __tailscale_debug \"ShellCompDirectiveNoFileComp is called\"\n\n        if ($Values.Length -eq 0) {\n            # Just print an empty string here so the\n            # shell does not start to complete paths.\n            # We cannot use CompletionResult here because\n            # it does not accept an empty string as argument.\n            \"\"\n            return\n        }\n    }\n\n    # Get the current mode\n    $Mode = (Get-PSReadLineKeyHandler | Where-Object {$_.Key -eq \"Tab\" }).Function\n    __tailscale_debug \"Mode: $Mode\"\n\n    $Values | ForEach-Object {\n\n        # store temporary because switch will overwrite $_\n        $comp = $_\n\n        # PowerShell supports three different completion modes\n        # - TabCompleteNext (default windows style - on each key press the next option is displayed)\n        # - Complete (works like bash)\n        # - MenuComplete (works like zsh)\n        # You set the mode with Set-PSReadLineKeyHandler -Key Tab -Function <mode>\n\n        # CompletionResult Arguments:\n        # 1) CompletionText text to be used as the auto completion result\n        # 2) ListItemText   text to be displayed in the suggestion list\n        # 3) ResultType     type of completion result\n        # 4) ToolTip        text for the tooltip with details about the object\n\n        switch ($Mode) {\n\n            # bash like\n            \"Complete\" {\n\n                if ($Values.Length -eq 1) {\n                    __tailscale_debug \"Only one completion left\"\n\n                    # insert space after value\n                    [System.Management.Automation.CompletionResult]::new($($comp.Name | __tailscale_escapeStringWithSpecialChars) + $Space, \"$($comp.Name)\", 'ParameterValue', \"$($comp.Description)\")\n\n                } else {\n                    # Add the proper number of spaces to align the descriptions\n                    while($comp.Name.Length -lt $Longest) {\n                        $comp.Name = $comp.Name + \" \"\n                    }\n\n                    # Check for empty description and only add parentheses if needed\n                    if ($($comp.Description) -eq \" \" ) {\n                        $Description = \"\"\n                    } else {\n                        $Description = \"  ($($comp.Description))\"\n                    }\n\n                    [System.Management.Automation.CompletionResult]::new(\"$($comp.Name)$Description\", \"$($comp.Name)$Description\", 'ParameterValue', \"$($comp.Description)\")\n                }\n             }\n\n            # zsh like\n            \"MenuComplete\" {\n                # insert space after value\n                # MenuComplete will automatically show the ToolTip of\n                # the highlighted value at the bottom of the suggestions.\n                [System.Management.Automation.CompletionResult]::new($($comp.Name | __tailscale_escapeStringWithSpecialChars) + $Space, \"$($comp.Name)\", 'ParameterValue', \"$($comp.Description)\")\n            }\n\n            # TabCompleteNext and in case we get something unknown\n            Default {\n                # Like MenuComplete but we don't want to add a space here because\n                # the user need to press space anyway to get the completion.\n                # Description will not be shown because that's not possible with TabCompleteNext\n                [System.Management.Automation.CompletionResult]::new($($comp.Name | __tailscale_escapeStringWithSpecialChars), \"$($comp.Name)\", 'ParameterValue', \"$($comp.Description)\")\n            }\n        }\n\n    }\n}\n\nRegister-ArgumentCompleter -CommandName 'tailscale' -ScriptBlock ${__tailscaleCompleterBlock}\n"
+  },
+  "licenses": "\nTailscale wouldn't be possible without the contributions of thousands of open\nsource developers. To see the open source packages included in Tailscale and\ntheir respective license information, visit:\n\n    https://tailscale.com/licenses/tailscale\n",
+  "version": "1.104.7-ERR-BuildInfo\n  long version: 1.104.7-ERR-BuildInfo\n  go version: go1.27.4\n"
+}

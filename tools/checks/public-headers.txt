@@ -1,0 +1,42 @@
+# Headers available outside their module, including interfaces used by cprobe.
+# The first header is the default interface to suggest when a private include fails.
+acme: acme.h acme_alpn.h acme_crypto.h acme_order.h acme_pair.h acme_renew.h acme_store.h
+base: fmt.h ascii.h atomic_file.h base32.h base64.h bell.h bitset.h byte_sink.h bytes.h calendar.h dnsmsg.h feature.h flag.h flag_duration.h flag_env.h flag_integer.h flag_quote.h fs.h go_errno.h gotime.h hex.h html.h hujson.h key.h key_bucket.h lifecycle.h line_reader.h lit.h log.h loop.h loop_child.h netaddr.h netlink.h opt_bool.h pages.h parse.h path.h proc.h random.h resolv_conf.h resolve.h sd_bus.h sock.h static_check.h stream.h thread.h udp_batch.h url.h utf8.h utf8_nfc.h version.h
+cli: cli.h cli_catalog.h cli_dns_name.h cli_qr.h cli_socket.h cli_up.h
+conn: conn.h
+conn25: conn25.h
+control: control.h control_dial.h control_probe.h
+crypto: crypto.h crypto_aead.h crypto_ssh.h key_private.h x509.h
+derp: derpconn.h derp_dial.h derp_probe.h
+dns: dns.h dns_debug.h dns_doh.h dns_fwd.h dns_limits.h dns_os.h dns_peer.h
+doctor: doctor.h
+drive: drive.h drive_collection.h drive_supervisor.h
+engine: engine.h engine_ssh.h
+filter: filter.h
+health: health.h health_ids.h health_tls.h
+httpc: captive.h httpc.h
+httpfile: httpfile.h web_assets.h
+ipn: ipn.h ipn_appc.h ipn_config.h ipn_control_rpc.h ipn_drive.h ipn_notify.h ipn_policy.h ipn_profile_data.h ipn_routecheck.h ipn_sdnotify.h ipn_serve.h ipn_state.h ipn_tka.h ipn_health_watch.h
+localapi: localapi.h localapi_bugreport.h
+logtail: logtail.h
+magic: magicsock.h magic_debug.h netcheck.h
+metrics: metrics.h metrics_serve.h
+netlog: netlog.h
+netmap: netmap.h exit_node.h netmap_debug.h netmap_grants.h netmap_json.h netmap_key.h netmap_limit.h netmap_metadata.h netmap_peers.h netmap_policy.h netmap_routecheck.h netmap_ssh.h netmap_traffic.h netmap_vip.h netmap_watch.h
+netstack: netstack.h netstack_conn.h netstack_udp.h
+os: router.h hostinfo.h netfilter.h netmon.h tun.h udp_gro.h wakeonlan.h
+outproxy: outproxy.h
+peerapi: peerapi.h
+pipe: pipe.h
+portmap: portmap.h portmap_igd.h portmap_pxp.h
+prefs: ipn_prefs.h ipn_prefs_drive.h ipn_prefs_routes.h netfilter_mode.h
+proto: h2.h ctrlconn.h derp.h disco.h geneve.h gro.h gso.h hpack.h http1.h http_date.h http_retry.h json.h json_value.h json_write.h noise.h packet.h sniff.h ssh_kex.h ssh_wire.h stun.h tls.h ts2021.h vnet.h web_ui.h xml.h zstd_stream.h
+proxy: proxy.h socks5.h
+relay: relay.h
+serve: serve.h serve_proxy_protocol.h
+serveconfig: serve_config.h
+ssh: ssh_server.h ssh_policy.h
+tailcfg: tailcfg.h appc_limits.h
+taildrop: taildrop.h taildrop_http.h
+tka: tka.h tka_authkey.h tka_authority.h tka_json.h tka_sign.h tka_store.h
+wg: wg.h wg_bulk.h wg_lease.h

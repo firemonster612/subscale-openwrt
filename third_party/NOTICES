@@ -1,0 +1,157 @@
+Third-party notices for Subscale
+
+Subscale's own code is under the BSD-3-Clause licence in ../LICENSE. This file lists every
+component that Subscale vendors or ports from another project, with its licence, its
+copyright holder and where it is used. Each ported source file also names its origin in its
+header. The libraries Subscale links at run time (libc, OpenSSL, libsodium, libzstd and, in
+some builds, zlib) are separate firmware packages and are not distributed with it.
+
+
+Tailscale
+  Licence:   BSD-3-Clause, text in ../LICENSE
+  Copyright: Copyright (c) 2020 Tailscale Inc & contributors
+  Used in:   files across src/, test/, harness/ and tools/ whose header says "Ported from",
+             "After" or "Follows" Tailscale, or carries Tailscale's copyright line.
+             src/crypto/x509_roots.h holds the public ISRG (Let's Encrypt) root certificates
+             as embedded in Tailscale's net/bakedroots.
+
+The Go standard library and golang.org/x (crypto/argon2, net/http2/hpack, text/unicode/norm)
+  Licence:   BSD-3-Clause, text in go_quote/LICENSE
+  Copyright: Copyright 2009 The Go Authors
+  Used in:   go_quote/isprint.h, src/base/flag_quote.c, src/base/go_errno.c,
+             src/cli/cli_netip.c, src/crypto/x509_error.c, src/logtail/logtail_url.c,
+             src/proto/hpack_table.h, src/proto/sniff.c, src/serve/serve_file_type.c,
+             src/tka/tka_deeplink_url.c, src/tka/tka_kdf.c, src/base/utf8_nfc.c,
+             src/base/utf8_nfc_tables.h
+
+wireguard-go
+  Licence:   MIT, text below
+  Copyright: Copyright (C) 2017-2023 WireGuard LLC. All Rights Reserved.
+  Used in:   src/wg/wg.c, src/wg/wg_handshake.c, src/wg/wg_peers.c, src/wg/wg_timers.c,
+             src/proto/gro.c, src/proto/gso.c, test/proto/unit_tun_offload.c
+
+lwIP 2.2.1
+  Licence:   BSD-3-Clause, text in lwip/COPYING
+  Copyright: Copyright (c) 2001, 2002 Swedish Institute of Computer Science
+  Used in:   lwip/, unmodified (userspace networking)
+
+QR Code generator library 1.8.0 (Project Nayuki)
+  Licence:   MIT, text in qrcodegen/LICENSE
+  Copyright: Copyright (c) Project Nayuki
+  Used in:   qrcodegen/, unmodified (QR codes for up --qr and login --qr)
+
+go-qrcode
+  Licence:   MIT, text in qrcodegen/SKIP2-LICENSE
+  Copyright: Copyright (c) 2014 Tom Harwood
+  Used in:   src/cli/cli_qr_matrix.c
+
+OpenWrt packages feed, tailscale init script
+  Licence:   Apache-2.0, text in Apache-2.0.txt
+  Copyright: Copyright 2020 Google LLC; Copyright (C) 2021 CZ.NIC z.s.p.o.
+  Used in:   ../packaging/openwrt/subscale/files/tailscale.init
+
+Cobra shell completion script
+  Licence:   Apache-2.0, text in Apache-2.0.txt
+  Copyright: Copyright 2013-2023 The Cobra Authors
+  Used in:   ../docs/cli-reference.json, as the zsh script `tailscale completion zsh` prints,
+             exported from the reference CLI with its notice intact
+
+
+Tailscale web client (web-client-prebuilt, revision e0ed2d0d0fea)
+  Licence:   BSD-3-Clause, text in web-client-prebuilt/LICENSE
+  Copyright: Copyright (c) 2020 Tailscale Inc & AUTHORS
+  Used in:   web-client-prebuilt/ (embedded web UI)
+
+Inter
+  Licence:   OFL-1.1, text in web-client-prebuilt/OFL.txt
+  Copyright: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+             The font embeds the 2020 notice. OFL.txt carries the project's 2016 notice.
+  Used in:   web-client-prebuilt/Inter.var.latin-Dxq58mVK.woff2
+
+Tailwind CSS 3.3.3 (Preflight)
+  Licence:   MIT, text below
+  Copyright: Copyright (c) Tailwind Labs, Inc.
+  Used in:   web-client-prebuilt/index-UKv3Effy.css.zst
+
+Web client JavaScript dependencies
+  Used in:   web-client-prebuilt/index-BbgPCR4_.js.zst
+  Source:    Tailscale v1.104.7 client/web/package.json and client/web/yarn.lock
+  Licence:   MIT, text below, except wouter and tslib as noted at the end
+
+  React, React DOM, Scheduler, client-only and use-sync-external-store
+    Copyright (c) Facebook, Inc. and its affiliates.
+  invariant
+    Copyright (c) 2013-present, Facebook, Inc.
+  classnames
+    Copyright (c) 2018 Jed Watson
+  SWR
+    Copyright (c) 2023 Vercel, Inc.
+  Zustand
+    Copyright (c) 2019 Paul Henschel
+  Radix UI primitives (@radix-ui/*, including Collapsible, Dialog and Popover)
+    Copyright (c) 2022 WorkOS
+  Floating UI (@floating-ui/core, dom, react-dom and utils)
+    Copyright (c) 2021-present Floating UI contributors
+  @babel/runtime
+    Copyright (c) 2014-present Sebastian McKenzie and other contributors
+  aria-hidden, react-remove-scroll, react-style-singleton, use-callback-ref and use-sidecar
+    Copyright (c) 2017 Anton Korzunov
+  react-remove-scroll-bar
+    Copyright (c) 2025 Anton Korzunov <thekashey@gmail.com>
+  get-nonce
+    Copyright (c) 2020 Anton Korzunov
+  detect-node-es
+    Copyright (c) 2017 Ilya Kantor
+  js-tokens
+    Copyright (c) 2014, 2015, 2016, 2017, 2018 Simon Lydell
+  loose-envify
+    Copyright (c) 2015 Andres Suarez <zertosh@gmail.com>
+
+MIT licence text for wireguard-go and the web client dependencies above:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+wouter 2.12.1 (ISC)
+Copyright (c) Alexey Taktarov <molefrog@gmail.com>
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+
+tslib 2.6.2 (0BSD)
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.

@@ -1,0 +1,6 @@
+.cache/
+build/
+compile_commands.json
+__pycache__/
+# QEMU user-mode core dumps from crashed cross-arch unit tests
+*.core

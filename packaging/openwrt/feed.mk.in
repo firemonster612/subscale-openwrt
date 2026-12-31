@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: BSD-3-Clause
+
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=subscale
+PKG_VERSION:=@VERSION@
+PKG_RELEASE:=1
+
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
+PKG_SOURCE_URL:=https://github.com/@REPO@/releases/download/v$(PKG_VERSION)
+PKG_HASH:=@HASH@
+
+PKG_MAINTAINER:=firemonster612 <109773441+firemonster612@users.noreply.github.com>
+PKG_LICENSE:=BSD-3-Clause MIT Apache-2.0 OFL-1.1 ISC 0BSD
+PKG_LICENSE_FILES:=LICENSE third_party/NOTICES third_party/go_quote/LICENSE third_party/Apache-2.0.txt \
+	third_party/web-client-prebuilt/LICENSE third_party/web-client-prebuilt/OFL.txt \
+	third_party/lwip/COPYING third_party/qrcodegen/LICENSE third_party/qrcodegen/SKIP2-LICENSE
+PKG_BUILD_PARALLEL:=1
+PKG_BUILD_FLAGS:=no-mips16
+
+include $(INCLUDE_DIR)/package.mk
+
+# The upstream build already strips the executable and removes its section headers.
+RSTRIP:=:
+
+define Package/subscale
+  SECTION:=net
+  CATEGORY:=Network
+  SUBMENU:=VPN
+  TITLE:=Subscale VPN client
+  URL:=https://github.com/@REPO@
+  DEPENDS:=+ca-bundle +kmod-tun +libopenssl +libsodium +libzstd
+  CONFLICTS:=tailscale
+  # The apk backend uses CONFLICTS for menuconfig only.
+  EXTRA_DEPENDS:=$(if $(CONFIG_USE_APK),!tailscale (>=0))
+endef
+
+define Package/subscale/description
+  A C implementation of the Tailscale client for routers. The balanced
+  profile installs the tailscale CLI and tailscaled service.
+endef
+
+define Package/subscale/conffiles
+/etc/config/tailscale
+/etc/tailscale/
+endef
+
+define Build/Compile
+	+$(MAKE) $(PKG_JOBS) -C $(PKG_BUILD_DIR) TIER=router PROFILE=balanced OMIT= \
+		CROSS_COMPILE="$(TARGET_CROSS)" CC="$(TARGET_CC)" SYSROOT="$(STAGING_DIR)" \
+		CPPFLAGS="$(TARGET_CPPFLAGS)" CFLAGS="$(filter-out -O%,$(TARGET_CFLAGS))" LDFLAGS="$(TARGET_LDFLAGS)" \
+		OUT=build/openwrt OPENWRT_VERSION=$(subst _p,+u,$(PKG_VERSION))-$(PKG_RELEASE) build/openwrt/subscaled
+endef
+
+define Package/subscale/install
+	$(INSTALL_DIR) $(1)/usr/sbin $(1)/usr/libexec $(1)/etc/init.d $(1)/etc/config
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/build/openwrt/subscaled $(1)/usr/sbin/tailscaled
+	$(LN) tailscaled $(1)/usr/sbin/tailscale
+	$(INSTALL_BIN) ./files/tailscaled.wrapper $(1)/usr/libexec/tailscaled
+	$(INSTALL_BIN) ./files/tailscale.init $(1)/etc/init.d/tailscale
+	$(INSTALL_DATA) ./files/tailscale.conf $(1)/etc/config/tailscale
+endef
+
+$(eval $(call BuildPackage,subscale))

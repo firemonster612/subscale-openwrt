@@ -1,0 +1,4 @@
+url https://download.savannah.nongnu.org/releases/lwip/lwip-2.2.1.zip
+tag STABLE-2_2_1_RELEASE
+commit 77dcd25a72509eb83f72b033d219b1d40cd8eb95
+sha256 7b622662dba2383d71f874f2e494b54ae948531559c17acbe75797966d646878

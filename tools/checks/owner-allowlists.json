@@ -1,0 +1,194 @@
+{
+  "01-renameat": [
+    3,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "02-seek": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "03-mkdir": [
+    3,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "04-openssl-init": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "05-tls-roots": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "06-bypass-connect": [
+    7,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "07-netmap-json": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "08-json-null": [
+    3,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "09-routing-literals": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "10-firewall-mark": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "11-upnp-state": [
+    4,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "12-state-keys": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "13-localapi-prefix": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "14-localapi-state": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "15-posix-spawn": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "16-x25519-clamp": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "17-key-bucket": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "18-h2-fields": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "20-cap-version": [
+    3,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "21-acme-directory": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "22-disco-prefix": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "23-disco-magic": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "25-localapi-headers": [
+    3,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "28-env-knobs": [
+    7,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "31-test-clock": [
+    5,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "32-test-scratch": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "39-scenario-name": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "40-node-process": [
+    5,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "41-daemon-socket": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "42-router-ceiling": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "43-wall-clock": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "44-monotonic-clock": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "47-serve-identity-headers": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "49-netmap-offset": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "52-child-wait": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "55-sigchld": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "60-derpconn-fields": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "65-oracle-wire-map": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "66-tka-verified": [
+    3,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "69-prefs-raw": [
+    1,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "80-oracle-one-in": [
+    1,
+    "fields.go implements oneIn."
+  ],
+  "81-check-command": [
+    2,
+    "The named owners of harness check registration."
+  ],
+  "82-firewall-chains": [
+    1,
+    "The firewall chains table."
+  ],
+  "83-tun-name": [
+    2,
+    "The TUN name and the daemon flag default."
+  ],
+  "84-sock-rx": [
+    1,
+    "The socket receive buffer's module."
+  ],
+  "85-router-option-text": [
+    2,
+    "The netfilter mode table and the exit-node warning."
+  ],
+  "87-test-listener": [
+    2,
+    "Rule's listed owner paths and exceptions."
+  ],
+  "test-float-printf": [
+    3,
+    "Benchmarks that print floating-point results."
+  ]
+}

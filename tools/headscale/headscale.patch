@@ -1,0 +1,28 @@
+diff --git a/integration/tsic/tsic.go b/integration/tsic/tsic.go
+index a62c5d8..b2b20f1 100644
+--- a/integration/tsic/tsic.go
++++ b/integration/tsic/tsic.go
+@@ -430,14 +430,21 @@ func New(
+ 		}
+ 	}
+ 
+-	switch version {
++	// HEADSCALE_INTEGRATION_SUBSCALE_ALL runs every client version from the prebuilt image.
++	imageVersion := version
++	subscaleAll := os.Getenv("HEADSCALE_INTEGRATION_SUBSCALE_ALL") != ""
++	if subscaleAll {
++		imageVersion = VersionHead
++	}
++
++	switch imageVersion {
+ 	case VersionHead:
+ 		// Check if a pre-built image is available via environment variable
+ 		prebuiltImage := os.Getenv("HEADSCALE_INTEGRATION_TAILSCALE_IMAGE")
+ 
+ 		// If custom build tags are required (e.g., for websocket DERP), we cannot use
+ 		// the pre-built image as it won't have the necessary code compiled in.
+-		hasBuildTags := len(tsic.buildConfig.tags) > 0
++		hasBuildTags := len(tsic.buildConfig.tags) > 0 && !subscaleAll
+ 		if hasBuildTags && prebuiltImage != "" {
+ 			log.Printf("Ignoring pre-built image %s because custom build tags are required: %v", //nolint:gosec // G706: integration-only log of trusted env value
+ 				prebuiltImage, tsic.buildConfig.tags)

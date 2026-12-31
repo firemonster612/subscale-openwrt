@@ -1,0 +1,79 @@
+#!/bin/sh
+# Run a command inside the Subscale dev container, with the repo at /work.
+# Usage: tools/dev make check
+set -e
+root=$(cd "$(dirname "$0")/.." && pwd)
+# One image per toolchain definition, tagged by the Dockerfile's hash: checkouts whose
+# Dockerfiles differ each keep their own image instead of rebuilding a shared tag in turn.
+image=subscale-dev:$(sha256sum "$root/tools/Dockerfile" | cut -c 1-12)
+if ! docker image inspect "$image" >/dev/null 2>&1; then
+    docker build -t "$image" "$root/tools"
+fi
+# Mount only the SDK (the firmware's staging_dir), never the writable firmware source tree.
+# SUBSCALE_SDK points at it. It has no default: without it, the SDK builds skip.
+sdk_mount=
+packages_mount=
+sdk=${SUBSCALE_SDK:-}
+if [ -n "$sdk" ] && [ ! -d "$sdk" ]; then
+    printf 'ERROR: SUBSCALE_SDK=%s is not a directory. Point it at the staging_dir of the SmartOS firmware, or unset it to skip the SDK builds.\n' "$sdk" >&2
+    exit 1
+fi
+if [ -n "$sdk" ]; then
+    sdk_mount="type=bind,src=$sdk,dst=/sdk,readonly"
+    # staging_dir/packages links to the firmware's built packages in bin/ by absolute path;
+    # make ipk-check reads them, so mount bin/ read-only at that same path.
+    packages=$(realpath "$sdk/../bin")
+    [ ! -d "$packages" ] || packages_mount="type=bind,src=$packages,dst=$packages,readonly"
+else
+    printf 'NOTE: SUBSCALE_SDK is not set, so the SmartOS SDK builds (sos-aarch64, ipk, ipk-check) are skipped and make size gates x86_64-musl text. Set it to the staging_dir of the SmartOS firmware to run them.\n' >&2
+fi
+ath79_mount=
+mt7621_mount=
+if [ -d "${SUBSCALE_ATH79_SDK:-}" ]; then
+    ath79_mount="type=bind,src=$(realpath "$SUBSCALE_ATH79_SDK"),dst=/sdk-ath79,readonly"
+fi
+if [ -d "${SUBSCALE_MT7621_SDK:-}" ]; then
+    mt7621_mount="type=bind,src=$(realpath "$SUBSCALE_MT7621_SDK"),dst=/sdk-mt7621,readonly"
+fi
+# Inside an unprivileged LXC, `ip netns exec` may mount /sys only while another complete sysfs is
+# visible. LXC keeps one here for nested containers.
+lxc_sys=
+[ ! -d /dev/.lxc/sys ] || lxc_sys=/dev/.lxc/sys:/run/lxc-sys:ro
+tty=
+[ -t 0 ] && tty=-it
+# Linked worktrees point outside the checkout for their history and baselines.
+git_common=
+git_commit=
+if [ -e "$root/.git" ]; then
+    root=$(git -C "$root" rev-parse --show-toplevel)
+    git_common=$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)
+    git_commit=$(git -C "$root" rev-parse HEAD)
+fi
+# A signal goes to the whole process group: the shell below would hold it until its command ends.
+exec docker run --rm --init -e TINI_KILL_PROCESS_GROUP=1 $tty \
+    --network bridge \
+    --cap-add NET_ADMIN --cap-add SYS_ADMIN --device /dev/net/tun \
+    --security-opt apparmor=unconfined \
+    ${sdk_mount:+--mount "$sdk_mount"} \
+    ${packages_mount:+--mount "$packages_mount"} \
+    ${ath79_mount:+--mount "$ath79_mount"} \
+    ${mt7621_mount:+--mount "$mt7621_mount"} \
+    ${lxc_sys:+-v "$lxc_sys"} \
+    -v "$root:/work" \
+    ${git_common:+-v "$git_common:$git_common:ro"} \
+    -v subscale-gocache:/root/.cache/go-build -v subscale-gomod:/go/pkg/mod \
+    -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/work \
+    -e SUBSCALE_GIT_COMMIT="$git_commit" \
+    -e SCENARIO_JOBS -e WERROR=yes -e SUBSCALE_DEV=yes \
+    -e TMPDIR=/work/.cache/tmp \
+    -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+    "$image" sh -c '
+        # Scenarios need root for network namespaces; hand every file root created in the
+        # checkout back to the caller so build output can be deleted without sudo.
+        give_back() { find /work -xdev -uid 0 -exec chown -h "$HOST_UID:$HOST_GID" {} + 2>/dev/null; }
+        trap "give_back; exit 130" INT TERM
+        mkdir -p "$TMPDIR"
+        "$@"
+        rc=$?
+        give_back
+        exit $rc' sh "$@"

@@ -1,0 +1,27 @@
+# House style, as in src/ipn/ipn.c, src/base/loop.c and src/proto/tls.c.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Linux
+PointerAlignment: Right
+# Nothing shares a line with its body, so the file and function line limits cannot be
+# gamed by squeezing statements together.
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+IndentCaseLabels: false
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+AlignAfterOpenBracket: Align
+ContinuationIndentWidth: 4
+AlignOperands: DontAlign
+AlignTrailingComments: true
+AlignConsecutiveMacros: None
+AlignEscapedNewlines: DontAlign
+AllowAllArgumentsOnNextLine: true
+SpaceBeforeParens: ControlStatements
+Cpp11BracedListStyle: true
+ReflowComments: false

@@ -1,0 +1,45 @@
+# Allowed includes: a directory may include its own files and those of the directories on its line.
+# A base header named explicitly (base/x.h) allows only that header.
+base:
+crypto:    health/health_tls.h base
+health:    base
+proto:     crypto base/ascii.h base/base64.h base/byte_sink.h base/bytes.h base/calendar.h base/feature.h base/flag_env.h base/fmt.h base/hex.h base/key.h base/lit.h base/log.h base/netaddr.h base/pages.h base/parse.h base/random.h base/utf8.h
+tailcfg:   base
+metrics:   tailcfg/tailcfg.h proto base
+serveconfig: crypto proto base
+prefs:     crypto proto base
+netmap:    metrics/metrics.h crypto/crypto.h tailcfg proto base
+outproxy:  proto/http1.h proto/tls.h base
+httpc:     outproxy proto/http1.h proto/tls.h netmap/netmap.h base
+control:   outproxy logtail/logtail.h metrics/metrics.h prefs netmap tailcfg proto crypto health base
+acme:      metrics/metrics.h control httpc serveconfig netmap tailcfg proto crypto health base
+wg:        metrics/metrics.h netmap tailcfg proto crypto base
+portmap:   metrics/metrics.h proto crypto base
+filter:    netmap proto crypto base
+tka:       crypto proto/json.h proto/json_value.h proto/json_write.h base
+logtail:   metrics httpc proto crypto base
+netlog:    logtail/logtail.h netmap proto tailcfg base
+doctor:    netmap base
+os:        metrics prefs netmap tailcfg proto health base conn25/conn25.h
+netstack:  netmap tailcfg proto base
+conn:      netstack netmap tailcfg proto base
+conn25:    conn/conn.h netmap proto base
+proxy:     conn netstack dns prefs netmap tailcfg proto base outproxy/outproxy.h
+httpfile:  proto/http1.h proto/http_date.h proto/json_value.h proto/sniff.h base
+drive:     httpfile/httpfile.h proto/http1.h proto/http_date.h proto/json_value.h prefs/ipn_prefs.h crypto/crypto.h base
+serve:     httpfile/httpfile.h acme conn netstack/netstack.h serveconfig metrics/metrics_serve.h netmap tailcfg proto crypto base
+dns:       metrics/metrics.h conn netmap tailcfg proto crypto health os/hostinfo.h base conn25/conn25.h
+relay:     metrics/metrics.h prefs netmap tailcfg/tailcfg.h proto crypto base
+derp:      outproxy conn proto crypto base
+magic:     netlog/netlog.h relay/relay.h derp conn wg portmap metrics prefs netmap tailcfg proto crypto health base
+pipe:      magic wg crypto base
+engine:    netlog/netlog.h conn netstack pipe magic wg filter os dns metrics prefs netmap tailcfg proto crypto base conn25/conn25.h
+taildrop:  prefs netmap proto crypto base
+peerapi:   metrics/metrics.h serve/serve.h doctor/doctor.h conn taildrop engine dns magic/magic_debug.h os/hostinfo.h os/netmon.h os/wakeonlan.h prefs netmap proto crypto base drive/drive_collection.h drive/drive_supervisor.h conn25
+ssh:       metrics/metrics.h conn control engine prefs netmap proto crypto health os/hostinfo.h base
+ipn:       logtail/logtail.h tka acme magic/magicsock.h magic/magic_debug.h serve engine control httpc/httpc.h dns os metrics/metrics.h serveconfig prefs netmap tailcfg proto crypto health httpc/captive.h ssh/ssh_server.h base drive/drive_supervisor.h conn25
+localapi:  httpfile/web_assets.h relay/relay.h logtail/logtail.h doctor/doctor.h dns acme control magic/magicsock.h magic/magic_debug.h derp portmap/portmap.h peerapi/peerapi.h conn taildrop ipn engine os metrics serveconfig prefs netmap tailcfg proto crypto health base conn25
+cli:       control/control_probe.h control/control_dial.h httpfile/web_assets.h tka acme dns/dns_limits.h taildrop/taildrop.h ipn/ipn_notify.h ipn/ipn_state.h localapi/localapi_bugreport.h magic/netcheck.h magic/magicsock.h os/hostinfo.h portmap/portmap.h derp/derpconn.h derp/derp_dial.h httpc/httpc.h httpc/captive.h serveconfig prefs netmap tailcfg proto crypto health/health_ids.h base outproxy/outproxy.h
+app:       *
+# Shared unit-test support (test/support/) sits under every module it drives.
+support:   base

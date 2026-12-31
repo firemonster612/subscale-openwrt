@@ -1,0 +1,10 @@
+{
+  "shared-prefixes": [
+    13,
+    "Public names that predate the layout or implement another file's interface."
+  ],
+  "test-seams": [
+    32,
+    "Product entry points used by tests."
+  ]
+}

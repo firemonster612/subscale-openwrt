@@ -1,0 +1,147 @@
+# The files that belong to each feature tag of tools/featuretags.txt. Omitting the tag leaves
+# them out: src/ and third_party/ files leave the daemon, test/ files the unit tests.
+# tag: path patterns, where % matches any text. A row may repeat a tag. "a+b:" files leave only
+# when both a and b are omitted. A file listed here has no UTS_OMIT_ guard for its own tag; code
+# outside it calls the feature through the feature's header, whose UTS_OMIT_<TAG> branch defines
+# the stubs. tools/features.py reads this table for the Makefile and checks it (make features).
+acme: src/acme/% src/localapi/localapi_cert.c src/cli/cli_cert.c src/cli/cli_cert_demo.c test/cli/unit_cli_cert.c
+acme: test/acme/%
+acme: src/localapi/localapi_c2n_cert.c test/localapi/unit_localapi_c2n_cert.c
+appconnectors: src/ipn/ipn_appc%.c src/localapi/localapi_appc.c test/ipn/unit_appc.c test/ipn/unit_ipn_appc_dns.c test/localapi/unit_localapi_appc.c
+aws: src/ipn/ipn_config_imds.c
+c2n: src/localapi/localapi_c2n%.c src/localapi/localapi_debug_c2n.c test/localapi/unit_localapi_appc.c test/localapi/unit_localapi_c2n%.c
+c2n: src/netmap/netmap_debug_candidate.c
+clientupdate: src/cli/cli_update.c src/localapi/localapi_update.c
+cliconndiag: src/cli/cli_conndiag.c
+clientmetrics: src/metrics/metrics_logtail.c test/magic/unit_magic_pmtu.c
+completion: src/cli/cli_completion.c src/cli/cli_completion_values.c src/cli/cli_completion_validate.c
+connreject: src/engine/engine_connreject.c src/localapi/localapi_rejects.c test/engine/unit_engine_connreject.c
+conn25: src/conn25/% src/engine/engine_conn25.c src/localapi/localapi_conn25.c src/peerapi/peerapi_conn25.c test/conn25/%
+cachenetmap: src/ipn/ipn_cache.c src/ipn/ipn_cache_read.c src/ipn/ipn_cache_store.c src/ipn/ipn_cache_write.c
+cachenetmap: test/ipn/unit_ipn_cache.c test/netmap/unit_netmap_pending_clear.c
+cachenetmap: test/netmap/unit_netmap_replay_watch.c
+captiveportal: src/cli/cli_netcheck_portal.c src/httpc/captive.c src/ipn/ipn_captive.c test/ipn/unit_ipn_captive.c
+capture: src/localapi/localapi_capture.c src/cli/cli_capture.c src/magic/magic_derp_capture.c
+dbus: src/base/sd_bus.c
+debug: src/localapi/localapi_debug%.c src/localapi/localapi_bugreport.c src/cli/cli_debug_sorted.c
+debug: src/ipn/ipn_debug%.c src/magic/magic_debug%.c src/derp/derp_probe.c
+debug: src/os/netmon_debug.c src/peerapi/peerapi_debug.c
+debug: src/health/health_tls_blockblame.c
+debug: src/cli/cli_debug_ts2021.c src/control/control_probe%.c
+debug: src/netmap/netmap_debug%.c test/netmap/unit_netmap_debug_filter.c
+debug: src/localapi/localapi_c2n_netmap.c test/localapi/unit_localapi_c2n_netmap.c
+debug+cachenetmap: src/netmap/netmap_rule_capture.c src/netmap/netmap_json_filter.c src/netmap/netmap_json_map.c
+debug: test/magic/unit_magic_history.c test/engine/unit_engine_delta.c test/engine/unit_engine_tsmp.c
+debug: test/engine/unit_engine_connreject.c test/engine/unit_engine_magic_history.c test/localapi/unit_localapi_bugreport.c test/cli/unit_cli_request_debug.c
+debug: test/localapi/unit_localapi_debug_derp.c test/ipn/unit_ipn_debug.c test/localapi/unit_localapi_policy_debug.c test/localapi/unit_localapi_bugreport_lock.c
+debugportmapper: src/cli/cli_debug_portmap.c src/localapi/localapi_portmap_debug.c
+debugportmapper: src/portmap/portmap_diagnostic.c src/portmap/portmap_trace.c
+resolved: src/dns/dns_os_resolved%.c test/dns/unit_dns_resolved.c
+debugportmapper: test/portmap/unit_portmap.c test/cli/unit_cli_request_portmap.c
+serve+debugportmapper+kube: src/cli/cli_netip.c
+dns: src/dns/dns_debug.c src/localapi/localapi_dns.c test/dns/unit_dns_debug.c test/dns/unit_dns_watch.c
+dns: test/dns/unit_dns_os_apply.c
+dns: src/dns/dns_fwd_health.c
+dns: test/dns/unit_dns_fwd_health.c
+dns: test/dns/unit_dns_nm_health.c
+doctor: src/doctor/% src/peerapi/peerapi_doctor.c test/doctor/% test/localapi/unit_localapi_bugreport.c
+drive: src/drive/% test/drive/%
+drive: src/peerapi/peerapi_drive% test/peerapi/unit_peerapi_drive%.c
+drive: src/cli/cli_drive.c src/ipn/ipn_drive.c test/ipn/unit_ipn_drive.c src/localapi/localapi_drive.c
+drive: src/prefs/ipn_prefs_drive.c test/prefs/unit_ipn_prefs_drive.c
+drive: src/base/utf8_nfc.c src/base/utf8_nfc.h src/base/utf8_nfc_tables.h test/base/probe_utf8_nfc.c
+favorites: src/localapi/localapi_favorites.c
+favorites+serviceclientprefs: src/ipn/ipn_profile_data.c src/localapi/localapi_profile_data.c
+hujsonconf: src/base/hujson.c
+identityfederation: src/cli/cli_identity.c src/cli/cli_identity_provider.c src/cli/cli_identity_aws%.c test/cli/unit_cli_https.c
+health: src/health/health.c src/health/health_warnables.c src/control/control_map_health.c
+health: src/ipn/ipn_health_track.c src/ipn/ipn_health_watch.c
+health: src/health/health_tls%.c
+health: src/magic/magic_derp_health.c
+health: test/health/% test/ipn/unit_ipn_health_watch.c test/ipn/unit_ipn_health_track.c
+health: test/magic/unit_magic_bind_health.c
+health: test/dns/unit_dns_fwd_health.c
+health: test/ipn/unit_ipn_ssh_selinux.c
+health: src/ipn/ipn_captive.c test/ipn/unit_ipn_captive.c
+health: test/dns/unit_dns_nm_health.c
+networkmanager: src/dns/dns_os_nm.c test/dns/unit_dns_nm_health.c
+resolved: test/dns/unit_dns_nm_health.c
+health: test/acme/unit_acme_pending.c test/dns/unit_dns_watch.c
+kube: src/cli/cli_kube%.c test/cli/unit_cli_kubeconfig.c test/cli/probe_kubeconfig.c
+flashappliance: src/cli/cli_appliance.c
+gro: src/os/udp_gro.c src/os/tun_gro.c
+tundevstats: src/os/tun_stats.c test/os/unit_tun_stats.c
+logtail: src/logtail/% src/localapi/localapi_debug_log.c src/localapi/localapi_logtap.c src/metrics/metrics_logtail.c
+# The DNS and engine tests here observe logtap.
+logtail: test/logtail/% test/localapi/unit_localapi_logtap.c test/localapi/unit_localapi_request_log.c
+logtail: test/localapi/unit_localapi_bugreport.c test/dns/unit_dns_watch.c test/localapi/unit_localapi_policy_debug.c test/localapi/unit_localapi_bugreport_lock.c
+logtail: test/engine/unit_engine_dns_os.c test/engine/unit_engine_identity.c
+netlog: src/netlog/% src/magic/magic_netlog.c test/netlog/% test/magic/unit_netlog_endpoint.c
+netstack: src/netstack/% src/conn/conn_lwip.c src/engine/engine_netstack.c
+netstack: src/engine/engine_quad100.c src/engine/engine_loopback.c src/engine/engine_tcp_forward.c
+netstack: src/engine/engine_udp_forward.c src/engine/engine_subnet_ping.c third_party/lwip/%
+netstack: src/engine/engine_via.c src/engine/engine_forward_share.c
+netstack: test/peerapi/unit_peerapi_userspace.c
+netstack: test/netstack/% test/conn/unit_conn_lwip.c test/engine/unit_quad100.c
+oauthkey: src/cli/cli_oauth.c test/cli/unit_cli_oauth.c
+oauthkey+identityfederation: src/cli/cli_login_keys.c
+netstack: test/engine/unit_subnet_ping.c test/engine/unit_tcp_forward.c test/engine/unit_udp_forward.c
+osrouter: src/os/router% src/os/netfilter%
+osrouter: test/os/unit_router%.c test/os/unit_netfilter_nft.c test/engine/unit_engine_router.c
+osrouter: test/engine/unit_engine_network.c test/engine/unit_exit.c test/os/unit_netfilter_detect.c
+osrouter: test/os/unit_netfilter_exec.c test/os/unit_netfilter_failure.c
+osrouter: src/localapi/localapi_c2n_netfilter.c
+posture: src/localapi/localapi_c2n_posture.c test/localapi/unit_localapi_c2n_posture.c
+remoteconfig: src/localapi/localapi_c2n_remoteconfig.c test/localapi/unit_localapi_c2n_remoteconfig.c
+outboundproxy: src/proxy/% test/proxy/%
+useproxy: src/outproxy/% test/outproxy/%
+peerapiclient: src/engine/engine_ping_peerapi.c
+peerapiserver: src/peerapi/peerapi.c src/peerapi/peerapi_admit.c src/peerapi/peerapi_dns.c src/peerapi/peerapi_doctor.c
+peerapiserver: src/peerapi/peerapi_conn25.c src/peerapi/peerapi_ingress.c src/peerapi/peerapi_policy.c src/peerapi/peerapi_routes.c src/peerapi/peerapi_taildrop.c
+peerapiserver: test/peerapi/unit_peerapi.c test/peerapi/unit_peerapi_dns.c test/peerapi/unit_peerapi_drive_proxy.c
+peerapiserver: test/peerapi/unit_peerapi_identity.c test/peerapi/unit_peerapi_reconfig.c test/peerapi/unit_peerapi_slots.c
+peerapiserver: test/peerapi/unit_peerapi_taildrop.c test/peerapi/unit_peerapi_userspace.c
+peerapiserver+drive: src/peerapi/peerapi_http.c
+peerapiserver: src/peerapi/peerapi_wol.c
+peerapiserver: src/peerapi/peerapi_debug.c
+wakeonlan: src/os/wakeonlan.c src/peerapi/peerapi_wol.c
+portmapper: src/portmap/% test/portmap/%
+portmapper: src/proto/xml.c test/proto/unit_xml.c
+qrcodes: src/cli/cli_qr%.c third_party/qrcodegen/%
+relayserver: src/relay/% src/localapi/localapi_relay.c src/cli/cli_debug_relay.c
+relayserver: src/metrics/metrics_relay.c
+relayserver: test/relay/% test/magic/unit_magic_relay.c
+routecheck: src/netmap/netmap_routecheck.c src/ipn/ipn_routecheck.c src/localapi/localapi_routecheck.c src/cli/cli_routecheck.c test/netmap/unit_routecheck.c test/ipn/unit_ipn_routecheck.c
+routecheck+useexitnode: src/netmap/netmap_traffic.c
+sdnotify: src/ipn/ipn_sdnotify.c test/ipn/unit_sdnotify.c
+serviceclientprefs: src/localapi/localapi_service_client_prefs.c
+serve: src/serve/% src/serveconfig/serve_config%.c src/ipn/ipn_serve%.c src/localapi/localapi_serve%.c
+serve: src/netmap/netmap_vip.c
+serve: src/metrics/metrics_serve.c
+usermetrics: src/metrics/metrics_serve.c
+serve: src/cli/cli_serve%.c src/peerapi/peerapi_ingress.c
+serve: test/serve/% test/serveconfig/% test/cli/unit_cli_request_serve.c test/cli/unit_cli_serve_status.c test/cli/unit_cli_serve_file.c test/cli/unit_cli_serve_edit.c
+serve: test/cli/unit_cli_serve_interrupt.c test/localapi/unit_localapi_serve.c
+ssh: src/ssh/% src/proto/ssh_% src/crypto/crypto_ssh% src/engine/engine_ssh.c
+ssh: test/ssh/% test/proto/unit_ssh_% test/crypto/unit_crypto_ssh% test/engine/unit_engine_ssh.c
+ssh: test/ipn/unit_ipn_ssh_selinux.c
+ssh: src/localapi/localapi_c2n_ssh.c
+systray: src/cli/cli_systray.c src/cli/cli_configure_systray.c
+syspolicy: src/ipn/ipn_policy.c src/ipn/ipn_policy_prefs.c src/localapi/localapi_policy.c
+syspolicy: src/cli/cli_syspolicy.c test/ipn/unit_ipn_policy.c test/localapi/unit_localapi_policy_debug.c
+taildrop: src/taildrop/% src/peerapi/peerapi_taildrop.c src/localapi/localapi_file% src/cli/cli_file%
+taildrop: test/taildrop/% test/peerapi/unit_peerapi_taildrop.c test/cli/unit_cli_file_get% test/cli/unit_cli_file_progress.c test/cli/unit_cli_request_taildrop.c
+taildrop: test/localapi/unit_localapi_file_history.c
+taildrop: test/localapi/unit_localapi_file_targets.c
+taildrop: test/localapi/unit_localapi_files.c
+tailnetlock: src/tka/% src/ipn/ipn_tka%.c src/netmap/netmap_filter.c src/localapi/localapi_tka%.c
+tailnetlock: src/cli/cli_lock%.c
+tailnetlock: test/tka/% test/ipn/unit_ipn_tka% test/netmap/unit_netmap_filter.c test/ipn/tka_authority_fixture.h
+tailnetlock: test/localapi/unit_localapi_tka.c test/cli/unit_cli_lock.c test/cli/unit_cli_lock_change.c test/localapi/unit_localapi_bugreport_lock.c
+tailnetlock: test/cli/unit_cli_lock_wrap.c
+useexitnode: src/netmap/exit_node_suggest.c src/ipn/ipn_exit_use.c src/localapi/localapi_exit.c
+useexitnode: test/netmap/unit_exit_suggest.c test/ipn/unit_ipn_exit.c
+webbrowser: src/cli/cli_webbrowser.c
+webclient: src/localapi/localapi_web%.c src/localapi/localapi_web_internal.h test/localapi/unit_localapi_web.c
+webclient: src/cli/cli_web.c src/cli/cli_web_%.c src/cli/cli_web.h
+webclient: src/httpfile/web_assets%.c src/httpfile/web_assets%.h src/proto/web_ui.c src/proto/web_ui.h

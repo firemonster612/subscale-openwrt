@@ -1,0 +1,7 @@
+# Median of three fresh x86_64-musl runs, in kB.
+waiting-for-login.RssAnon 288
+waiting-for-login.VmRSS 1880
+idle-small-tailnet.RssAnon 1248
+idle-small-tailnet.VmRSS 5404
+after-transfer.RssAnon 1352
+after-transfer.VmRSS 5508

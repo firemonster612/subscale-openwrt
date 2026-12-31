@@ -1,0 +1,26 @@
+{
+  "src/dns/dns_os_internal.h dns_os_scratch": [
+    1,
+    "Shared resolver configuration scratch."
+  ],
+  "src/engine/engine_internal.h engine": [
+    1,
+    "Shared engine state."
+  ],
+  "src/engine/engine_internal.h engine_peers": [
+    1,
+    "Shared WireGuard peer table."
+  ],
+  "src/engine/engine_internal.h engine_wg": [
+    1,
+    "Shared WireGuard interface state."
+  ],
+  "src/ipn/ipn_internal.h ipn_b": [
+    1,
+    "Shared IPN backend state."
+  ],
+  "src/os/netfilter_state_internal.h netfilter_fw": [
+    1,
+    "Shared netfilter transaction state."
+  ]
+}

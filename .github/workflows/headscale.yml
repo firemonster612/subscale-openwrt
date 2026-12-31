@@ -1,0 +1,141 @@
+name: Headscale integration
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HEADSCALE_REV: 9597398856d5812bef8a4199c9733626fd07ba99
+  HEADSCALE_DIR: .cache/headscale
+
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' || vars.HEADSCALE_NIGHTLY == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Check for a recent commit
+        id: gate
+        shell: bash
+        run: |
+          run=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            latest=$(git log -1 --format=%ct)
+            now=$(date +%s)
+            if (( latest < now - 26 * 60 * 60 )); then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: tools/ci-free-disk.sh
+      - name: Build dev image
+        run: tools/dev true
+      - name: Build Subscale
+        run: tools/dev make PROFILE=max build/x86_64-musl/subscaled
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subscaled
+          path: build/x86_64-musl/subscaled
+          if-no-files-found: error
+
+  suite:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: tools/ci-free-disk.sh
+      - uses: actions/checkout@v4
+        with:
+          repository: juanfont/headscale
+          ref: ${{ env.HEADSCALE_REV }}
+          path: ${{ env.HEADSCALE_DIR }}
+          persist-credentials: false
+      - name: Patch Headscale client selection
+        run: git -C "$HEADSCALE_DIR" apply "$GITHUB_WORKSPACE/tools/headscale/headscale.patch"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.HEADSCALE_DIR }}/go.mod
+          cache-dependency-path: ${{ env.HEADSCALE_DIR }}/go.sum
+      - name: Configure Docker for Headscale integration
+        run: |
+          sudo mkdir -p /etc/docker
+          echo '{"storage-driver":"overlay2"}' | sudo tee /etc/docker/daemon.json
+          sudo systemctl restart docker
+          sudo modprobe br_netfilter
+          docker version
+      - name: Build Headscale and hi
+        working-directory: ${{ env.HEADSCALE_DIR }}
+        run: |
+          go build -o hi ./cmd/hi
+          CGO_ENABLED=0 go build -o headscale ./cmd/headscale
+          docker build --file Dockerfile.integration-ci --tag headscale-it:local .
+      - uses: actions/download-artifact@v4
+        with:
+          name: subscaled
+          path: .cache/hs-image
+      - name: Build Subscale client image
+        run: |
+          chmod +x .cache/hs-image/subscaled
+          docker build --file tools/headscale/Dockerfile --tag subscale-hs:ci .cache/hs-image
+      - name: Run shard
+        env:
+          SUBSCALE_IMAGE: subscale-hs:ci
+          # One test at a time: a finishing test's cleanup can remove an image another is building.
+          PARALLEL: 1
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: tools/headscale/run.sh "$SHARD" "$SHARDS" headscale-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: headscale-shard-${{ matrix.shard }}
+          path: headscale-results/
+
+  report:
+    needs: [build, suite]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: juanfont/headscale
+          ref: ${{ env.HEADSCALE_REV }}
+          path: ${{ env.HEADSCALE_DIR }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: headscale-shard-*
+          path: headscale-results
+      - name: Report integration results
+        shell: bash
+        run: |
+          shopt -s nullglob
+          tools/headscale/summarize.sh headscale-results/*/results.txt

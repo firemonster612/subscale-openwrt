@@ -1,0 +1,2 @@
+TestK8sOperator  # Needs a privileged k3s cluster and installs the upstream Tailscale operator and proxy images through Helm.
+TestTailscaleRustAxum  # Needs a separate tailscale-rs Axum image built from upstream Rust source and access to public DERP relays.

@@ -1,0 +1,2 @@
+TestDERPServerWebsocketScenario  # Requires the ts_debug_websockets build tag, absent from the stock Tailscale 1.104.7 binary.
+TestNodeDeletionEndsLongPoll  # Expects the client behavior introduced in Tailscale 1.106.

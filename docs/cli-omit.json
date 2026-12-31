@@ -1,0 +1,183 @@
+{
+ "acme": {
+  "tailscale cert": null
+ },
+ "c2n": {
+  "tailscale update": null
+ },
+ "cachenetmap": {
+  "tailscale debug clear-netmap-cache": null
+ },
+ "capture": {
+  "tailscale debug capture": null
+ },
+ "clientmetrics": null,
+ "clientupdate": {
+  "tailscale update": null
+ },
+ "completion": {
+  "tailscale completion": null,
+  "tailscale completion __complete": null,
+  "tailscale completion bash": null,
+  "tailscale completion fish": null,
+  "tailscale completion powershell": null,
+  "tailscale completion zsh": null
+ },
+ "completion_scripts": {
+  "tailscale completion": {
+   "Defaults": true
+  },
+  "tailscale completion bash": null,
+  "tailscale completion fish": null,
+  "tailscale completion powershell": null,
+  "tailscale completion zsh": null
+ },
+ "dbus": {
+  "tailscale configure systray": null,
+  "tailscale systray": {
+   "Defaults": false,
+   "Long": "HIDDEN: The Tailscale systray app is not included in this client build.\nTo run it manually, see https://github.com/tailscale/tailscale/tree/main/cmd/systray",
+   "RemoveFlags": [
+    "theme"
+   ],
+   "Short": "Not available in this client build"
+  }
+ },
+ "debugportmapper": {
+  "tailscale debug portmap": null
+ },
+ "drive": {
+  "tailscale drive": null,
+  "tailscale drive list": null,
+  "tailscale drive rename": null,
+  "tailscale drive share": null,
+  "tailscale drive unshare": null
+ },
+ "flashappliance": {
+  "tailscale configure flash-appliance": null,
+  "tailscale configure pve-appliance": null
+ },
+ "kube": {
+  "tailscale configure kubeconfig": null
+ },
+ "nattraversal": {
+  "tailscale debug portmap": null
+ },
+ "netstack": {
+  "tailscale funnel": null,
+  "tailscale funnel reset": null,
+  "tailscale funnel status": null,
+  "tailscale serve": null,
+  "tailscale serve advertise": null,
+  "tailscale serve clear": null,
+  "tailscale serve drain": null,
+  "tailscale serve get-config": null,
+  "tailscale serve reset": null,
+  "tailscale serve set-config": null,
+  "tailscale serve status": null,
+  "tailscale web": null
+ },
+ "peerapiclient": {
+  "tailscale file": null,
+  "tailscale file cp": null,
+  "tailscale file get": null
+ },
+ "peerapiserver": {
+  "tailscale file": null,
+  "tailscale file cp": null,
+  "tailscale file get": null
+ },
+ "portmapper": {
+  "tailscale debug portmap": null
+ },
+ "qrcodes": {
+  "tailscale login": {
+   "RemoveFlags": [
+    "qr",
+    "qr-format"
+   ]
+  },
+  "tailscale up": {
+   "RemoveFlags": [
+    "qr",
+    "qr-format"
+   ]
+  }
+ },
+ "relayserver": {
+  "tailscale debug peer-relay-sessions": null
+ },
+ "routecheck": {
+  "tailscale exit-node suggest": {
+   "RemoveFlags": [
+    "force-probe"
+   ]
+  },
+  "tailscale routecheck": null
+ },
+ "serve": {
+  "tailscale funnel": null,
+  "tailscale funnel reset": null,
+  "tailscale funnel status": null,
+  "tailscale serve": null,
+  "tailscale serve advertise": null,
+  "tailscale serve clear": null,
+  "tailscale serve drain": null,
+  "tailscale serve get-config": null,
+  "tailscale serve reset": null,
+  "tailscale serve set-config": null,
+  "tailscale serve status": null,
+  "tailscale web": null
+ },
+ "syspolicy": {
+  "tailscale syspolicy": null,
+  "tailscale syspolicy list": null,
+  "tailscale syspolicy reload": null
+ },
+ "systray": {
+  "tailscale configure systray": null,
+  "tailscale systray": {
+   "Defaults": false,
+   "Long": "HIDDEN: The Tailscale systray app is not included in this client build.\nTo run it manually, see https://github.com/tailscale/tailscale/tree/main/cmd/systray",
+   "RemoveFlags": [
+    "theme"
+   ],
+   "Short": "Not available in this client build"
+  }
+ },
+ "taildrop": {
+  "tailscale file": null,
+  "tailscale file cp": null,
+  "tailscale file get": null
+ },
+ "tailnetlock": {
+  "tailscale lock": null,
+  "tailscale lock add": null,
+  "tailscale lock disable": null,
+  "tailscale lock disablement-kdf": null,
+  "tailscale lock init": null,
+  "tailscale lock local-disable": null,
+  "tailscale lock log": null,
+  "tailscale lock remove": null,
+  "tailscale lock revoke-keys": null,
+  "tailscale lock sign": null,
+  "tailscale lock status": null
+ },
+ "udptransport": {
+  "tailscale debug portmap": null
+ },
+ "webbrowser": {
+  "tailscale configure systray": null,
+  "tailscale systray": {
+   "Defaults": false,
+   "Long": "HIDDEN: The Tailscale systray app is not included in this client build.\nTo run it manually, see https://github.com/tailscale/tailscale/tree/main/cmd/systray",
+   "RemoveFlags": [
+    "theme"
+   ],
+   "Short": "Not available in this client build"
+  }
+ },
+ "webclient": {
+  "tailscale web": null
+ }
+}

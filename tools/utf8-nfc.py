@@ -1,0 +1,156 @@
+"""Extract the active NFC tables from the harness's pinned golang.org/x/text module.
+
+Run tools/dev python3 -I tools/utf8-nfc.py through clang-format and redirect
+the result to src/base/utf8_nfc_tables.h on the host.
+"""
+
+import codecs
+import re
+import subprocess
+from pathlib import Path
+
+
+def go(*args):
+    return subprocess.check_output(["go", *args], cwd="harness", text=True).strip()
+
+
+def integer_list(text):
+    return [int(value, 0) for value in re.findall(r"0x[0-9A-Fa-f]+|\d+", text)]
+
+
+def array(source, name):
+    return re.search(rf"var {name} = [^{{]+\{{(.*?)\n?\}}(?:\n|$)", source, re.S)[1]
+
+
+def indexed_array(source, name):
+    size = int(re.search(rf"var {name} = \[(\d+)\]", source)[1])
+    values = [0] * size
+    for i, value in re.findall(r"(0x[\da-f]+): (0x[\da-f]+)", array(source, name)):
+        values[int(i, 16)] = int(value, 16)
+    return values
+
+
+def emit(ctype, name, values, digits):
+    print(f"static const {ctype} {name}[] = {{")
+    for i in range(0, len(values), 8):
+        print("    " + "".join(f"0x{v:0{digits}x}, " for v in values[i:i+8]).rstrip())
+    print("};")
+
+
+def sparse_blocks(source):
+    values = []
+    for entry in re.findall(r"\{([^{}]+)\}", array(source, "nfcSparseValues")):
+        v, lo, *hi = integer_list(entry)
+        values.append((v, lo, hi[0] if hi else 0))
+    for offset in integer_list(array(source, "nfcSparseOffset")):
+        stride, count, _ = values[offset]
+        block = {}
+        for v, lo, hi in values[offset + 1:offset + 1 + count]:
+            for b in range(lo, hi + 1):
+                block[b] = (v + (b - lo)*stride) & 0xffff
+        yield block
+
+
+def pack_sparse(blocks, remap):
+    offsets, ranges = [], []
+    for block in blocks:
+        offsets.append(len(ranges))
+        ranges.append(0)
+        entries = sorted((b, remap.get(v, v)) for b, v in block.items())
+        while entries:
+            lo, value = entries.pop(0)
+            hi = lo
+            while entries and entries[0] == (hi + 1, value):
+                hi, _ = entries.pop(0)
+            ranges.append(value << 16 | lo << 8 | hi)
+        ranges[offsets[-1]] = len(ranges) - offsets[-1] - 1
+    return offsets, ranges
+
+
+def pack_decomps(source, values):
+    offsets, data = {}, [0]
+
+    def boundary(name):
+        return int(re.search(rf"\b{name}\s*=\s*(0x[0-9A-Fa-f]+)", source)[1], 16)
+
+    decomp = integer_list(array(source, "decomps"))
+    first_ccc = boundary("firstCCC")
+    first_lead = boundary("firstLeadingCCC")
+    starter = boundary("firstStarterWithNLead")
+    thresholds = {}
+    for v in sorted(v for v in values if 0 < v < 0x8000):
+        offsets[v] = len(data)
+        n = decomp[v] & 31
+        assert n < 31
+        end = v + 1 + n
+        trail = v >= first_ccc
+        lead = trail and end >= first_lead
+        if trail:
+            thresholds.setdefault("NFC_FIRST_TRAIL", len(data))
+        if lead:
+            thresholds.setdefault("NFC_FIRST_LEAD", len(data))
+        if lead and end >= starter:
+            thresholds.setdefault("NFC_FIRST_STARTER_WITH_LEAD", len(data))
+        data.extend(decomp[v:end + trail + lead])
+    for name in ("NFC_FIRST_TRAIL", "NFC_FIRST_LEAD", "NFC_FIRST_STARTER_WITH_LEAD"):
+        thresholds.setdefault(name, len(data))
+    assert len(data) < 0x8000
+    return offsets, data, thresholds
+
+
+def bmp_row(pair):
+    """Whether a left << 42 | right << 21 | composed row has only BMP runes."""
+    return all(pair >> shift & 0x1fffff < 0x10000 for shift in (42, 21, 0))
+
+
+def go_string(text):
+    parts = re.findall(r"\\(?:x[\da-f]{2}|u[\da-f]{4}|U[\da-f]{8}|.)|[^\\]+", text)
+    return b"".join(
+        chr(int(p[2:], 16)).encode() if p.startswith(("\\u", "\\U"))
+        else codecs.escape_decode(p.encode())[0] if p.startswith("\\")
+        else p.encode()
+        for p in parts
+    )
+
+
+def main():
+    directory, *files = go("list", "-f", "{{.Dir}} {{join .GoFiles \" \"}}",
+                           "golang.org/x/text/unicode/norm").split()
+    table, = (f for f in files if f.startswith("tables"))
+    version = go("list", "-m", "-f", "{{.Version}}", "golang.org/x/text")
+    raw = (Path(directory) / table).read_text()
+    source = re.sub(r"//[^\n]*", "", raw)
+    index = indexed_array(source, "nfcIndex")
+    dense = indexed_array(source, "nfcValues")
+    blocks = list(sparse_blocks(source))
+    cutoff = int(re.search(r"func \(t \*nfcTrie\) lookupValue.*?case n < (\d+):", source, re.S)[1])
+    remap, decomp, thresholds = pack_decomps(source, set(dense).union(*(b.values() for b in blocks)))
+    offsets, sparse = pack_sparse(blocks, remap)
+    packed = re.findall(r'"((?:\\.|[^"\\])*)"', raw.split("const recompMapPacked =")[1])
+    recomp = b"".join(go_string(s) for s in packed)
+    assert len(recomp) % 8 == 0
+    pairs = sorted(int.from_bytes(recomp[i:i+8], "big") for i in range(0, len(recomp), 8))
+    bmp = [(p >> 42 << 16 | p >> 21 & 0xffff, p & 0xffff) for p in pairs if bmp_row(p)]
+
+    print(f"/* NFC tables generated by tools/utf8-nfc.py from golang.org/x/text {version}, {table}.")
+    print(" * Copyright 2011 The Go Authors. SPDX-License-Identifier: BSD-3-Clause */")
+    print("#ifndef SUBSCALE_UTF8_NFC_TABLES_H")
+    print("#define SUBSCALE_UTF8_NFC_TABLES_H")
+    print("#include <stdint.h>\n")
+    print("enum {")
+    for name, value in {"NFC_DENSE_BLOCKS": cutoff, **thresholds}.items():
+        print(f"    {name} = {value},")
+    print("};")
+    emit("uint8_t", "nfc_index", index, 2)
+    emit("uint16_t", "nfc_dense", [remap.get(v, v) for v in dense], 4)
+    emit("uint16_t", "nfc_sparse_offsets", offsets, 4)
+    emit("uint32_t", "nfc_sparse", sparse, 8)
+    emit("uint8_t", "nfc_decomp", decomp, 2)
+    emit("uint32_t", "nfc_recomp_bmp_keys", [key for key, _ in bmp], 8)
+    emit("uint16_t", "nfc_recomp_bmp", [value for _, value in bmp], 4)
+    emit("uint64_t", "nfc_recomp_wide", [p for p in pairs if not bmp_row(p)], 16)
+    print("#endif")
+
+
+if __name__ == "__main__":
+    main()

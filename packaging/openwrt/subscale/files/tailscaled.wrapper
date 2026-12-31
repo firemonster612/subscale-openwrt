@@ -1,0 +1,5 @@
+#!/bin/sh
+# procd logs a service's stderr at daemon.err, and tailscaled writes its routine logging to
+# stderr: merge it into stdout so it lands at daemon.info. This file is named tailscaled so
+# the syslog ident procd uses stays "tailscaled".
+exec /usr/sbin/tailscaled "$@" 2>&1

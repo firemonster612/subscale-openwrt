@@ -1,0 +1,44 @@
+# The resource tiers for `make PROFILE=<name>` (docs/TIERS.md): the reference ts_omit tags each
+# leaves out. The Makefile sets each tier's table bounds, threads and default UTS_LEVEL.
+# tools/features.py expands dependencies with the documented project overrides, and accepts
+# router and full as the old names of balanced and max.
+max:
+# Home and travel routers, tuned against the ROUTER_CEILING gate.
+# acme rides along because the pinned reference does not build ts_omit_netstack (which
+# omits serve) without ts_omit_acme: feature/acme calls LocalBackend.ServeConfig.
+# syspolicy, debugportmapper and clientmetrics are starter defaults, open to tuning.
+# The router keeps SSH on the kernel backend and omits Taildrop to meet the size gate.
+# c2n (control-to-node requests, /echo included) is omitted: HA subnet routing that
+# probes /echo is uncommon on a home router, and the 6.9 KB it costs would displace
+# more important features. Non-c2n PingRequests are still answered, as the reference does.
+# hujsonconf (416 bytes), kube (184), bird (64) and syslog (24) are the measured savers
+# among the lowest-value tags; the other low-value tags save nothing here.
+# tailnetlock (tailnet lock: AUM chain, node key signature checks, peer filtering) does not
+# fit the router's headroom.
+# Logtail (log uploads, about 12 KB, and its 64 KiB RAM ring) does not fit the router image.
+# The router omits the doctor checks used by bugreport and the PeerAPI debug endpoint.
+# The peer relay server (about 10.4 KB) does not fit beside the relay client (6.4 KB).
+# Only the reference's broader nattraversal tag omits the relay client.
+# OpenWrt starts tailscaled with procd, so the 1.5 kB of systemd notifications is unused.
+# The headless router omits the desktop tray, appliance provisioning and Taildrive.
+# Its DNS setup uses resolvconf or direct file management, without the system bus.
+# A router logs in with an auth key, so it omits OAuth and workload identity federation.
+# Desktop profile settings and the browser launcher are omitted on the headless router.
+# The netmap cache (about 9.6 KB, plus a copy of each ACL rule on every map) runs only when
+# control grants cache-network-maps; a router rarely needs to boot without control.
+# conn25 (about 7 KB for stage 1, more for DNS rewriting and packet translation) only acts
+# when the tailnet admin configures it; it stays in the full build.
+# Routecheck (about 8 KB) probes overlapping subnet routers a client uses; a home router
+# advertises routes more than it consumes them.
+# The router omits EC2 instance metadata as a configuration source.
+# Outbound HTTP proxy support (about 7 KB) is for managed networks; a router reaches control directly.
+# App connectors (12 KB and a 16 MB .bss reserve) and TPM state sealing serve fleets and
+# desktops more than home routers.
+balanced: completion netstack taildrop qrcodes debug acme syspolicy debugportmapper clientmetrics c2n hujsonconf kube bird syslog tailnetlock logtail doctor relayserver sdnotify systray flashappliance drive capture connreject resolved dbus oauthkey identityfederation favorites serviceclientprefs webbrowser cachenetmap routecheck aws conn25 useproxy appconnectors tpm
+# The smallest useful Linux device. It keeps auth-key login, WireGuard, DERP, disco and STUN
+# NAT traversal (nattraversal, udptransport), MagicDNS answers (dns), the IPN bus `up`
+# watches (ipnbus), the kernel router (osrouter) and both sides of subnet routes and exit
+# nodes (advertise*, use*, peerapiserver, peerapiclient). Everything else is out: SSH (43 KB),
+# health (21 KB), port mapping (19 KB), iptables (9 KB; nftables stays) and captive portal
+# detection among the measured savers.
+eco: ace acme androidbin androiddns appconnectors aws bakedroots bird c2n cachenetmap captiveportal capture cliconndiag clientmetrics clientupdate cloud colorable completion completion_scripts conn25 connreject dbus debug debugeventbus debugportmapper desktop_sessions dnsresolvecache doctor drive favorites flashappliance gro health hujsonconf identityfederation iptables kube linkspeed linuxdnsfight listenrawdisco logtail netlog netstack networkmanager oauthkey outboundproxy portlist portmapper posture qrcodes relayserver remoteconfig resolved routecheck runtimemetrics sdnotify serve serviceclientprefs ssh synology syslog syspolicy systray taildrop tailnetlock tap tpm tundevstats unixsocketidentity useproxy usermetrics wakeonlan webbrowser webclient
